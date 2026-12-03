@@ -1,0 +1,4 @@
+# Comparable task log
+For comparable tasks record date, project revision, task class, model/effort, elapsed minutes, file reads, external tool calls, retries, tests passed/failed, and input/cached/output tokens only when the client reports them. Record unavailable counts as unknown. Compare runs with the same acceptance tests and comparable complexity. Report absolute differences and sample size. Keep prompts, secrets and raw logs outside the measurement file.
+
+Use one JSON file per run with identical task and acceptance labels, for example {"task":"rtl-form","acceptance":"form-check-v1","passed":1,"failed":0}. Add measured fields as available. Run bin/compare-runs baseline.json candidate.json from the toolkit. Missing values stay unknown. Cached tokens may overlap input tokens; do not sum them.

@@ -1,0 +1,2509 @@
+HESABYAR WORKER — COMPLETE PRODUCTION APPLICATION MASTER SPECIFICATION
+
+1. ROLE AND PROJECT IDENTITY
+
+Act as a senior software architect, Android developer, frontend engineer, backend engineer, database architect, UI/UX designer, financial software engineer, product manager, QA engineer, and security engineer.
+
+Build a complete, production-ready commercial Android application called:
+
+حساب‌یار کارگر
+
+GitHub repository: Hasbdarkarkar
+
+Development foundation: App Factory v1.0.0
+
+Primary market: Iran
+
+Primary language: Persian
+
+The product is an offline-first workforce accounting and wage management application for employers, agricultural contractors, pistachio farm owners, construction contractors, workshops, workforce supervisors, group leaders, and small businesses.
+
+This is a real commercial product, not a demonstration website or UI-only prototype.
+
+Do not create fake buttons, fake financial records, fake successful payments, or nonfunctional features.
+
+The application must be modular, secure, scalable, visually professional, simple to use, and suitable for users with low technical literacy.
+
+2. APP FACTORY INTEGRATION
+
+Before writing application code:
+
+- Inspect the existing repository.
+- Read AGENTS.md.
+- Discover the App Factory skills, components, standards, templates, and initialization scripts.
+- Verify that the repository was created from the App Factory template.
+- Inspect factory.json and other relevant configuration files if available.
+- Select the accounting and Android application profiles.
+- Load only the skills relevant to the current development phase.
+- Reuse tested App Factory components where appropriate.
+- Follow App Factory design, security, testing, architecture, and token optimization standards.
+- Do not reinstall tools that are already available.
+- Do not modify the central App Factory repository.
+- Preserve the independence of this application.
+- Do not modify unrelated repositories.
+- Do not assume commands or modules exist without inspecting the actual repository.
+- Use the documented App Factory initialization process.
+
+Maintain concise project memory using:
+
+- AGENTS.md
+- PROJECT.md
+- ARCHITECTURE.md
+- STATUS.md
+- TASKS.md
+- CHANGELOG.md
+- BUGS.md
+- DESIGN_SYSTEM.md
+- SECURITY.md
+- TESTING.md
+
+Store this complete specification in a dedicated product requirements document.
+
+Do not repeatedly load the entire specification for small development tasks.
+
+3. FINAL TECHNOLOGY STACK
+
+The primary implementation must use web technologies packaged as a real Android application.
+
+Frontend:
+
+- HTML5
+- Modern CSS
+- Modular JavaScript ES modules
+- Vite
+- Capacitor
+- Mobile-first responsive design
+- Persian RTL interface
+
+Local database:
+
+- Native SQLite through a maintained Capacitor-compatible integration.
+- Versioned database migrations.
+- Repository abstraction.
+- Indexed queries.
+- Referential integrity.
+- Transaction-safe financial operations.
+
+Browser development:
+
+- Provide a persistent browser-compatible database adapter for development and preview.
+- Keep identical domain logic and repository contracts across browser and Android.
+- Clearly distinguish browser preview from native Android behavior.
+- Do not silently substitute temporary browser storage for production SQLite.
+
+Native integrations:
+
+- Android notifications.
+- Secure storage.
+- Biometrics.
+- File access.
+- Sharing.
+- Printing.
+- Marketplace billing.
+- Background tasks where supported.
+
+Use native Kotlin or Java only when necessary for Android-specific integrations.
+
+Do not use Kotlin and Jetpack Compose as the primary UI implementation.
+
+Do not build the entire application inside one giant HTML file.
+
+Testing:
+
+- Vitest
+- Playwright
+- ESLint
+- Prettier
+- Native Android integration tests where supported.
+
+Backend:
+
+- Secure versioned REST API.
+- PostgreSQL-compatible database.
+- Neon as an optional initial provider.
+- Replaceable cloud infrastructure.
+- Independent Persian RTL web admin panel.
+
+Do not embed database credentials inside the APK.
+
+Do not connect the Android application directly to PostgreSQL using privileged credentials.
+
+4. CORE PRODUCT PHILOSOPHY
+
+The most important principle is:
+
+"Simple for daily work, powerful when needed."
+
+The normal accounting workflow must be fast:
+
+Worker → Work → Wage → Payment → Balance → Receipt
+
+The application must not resemble a complicated accounting ERP.
+
+The home screen must remain simple.
+
+Advanced features must be available through clear menus, optional modules, settings, and contextual actions.
+
+Users who only need worker accounting must not be forced to configure transportation, drivers, marketing, or advanced project accounting.
+
+Financial correctness, data integrity, offline reliability, and simplicity are more important than decorative complexity.
+
+5. TARGET USERS
+
+Support:
+
+- Farm owners.
+- Pistachio farm owners.
+- Agricultural contractors.
+- Harvesting contractors.
+- Workforce supervisors.
+- Group leaders.
+- Construction contractors.
+- Construction employers.
+- Workshops.
+- Small businesses.
+- Daily labor employers.
+- Piece-rate employers.
+- Project-based employers.
+- Mixed-wage employers.
+
+The initial major market is agricultural and pistachio workforce accounting.
+
+Do not hard-code the application around pistachios.
+
+Support construction, agriculture, workshops, general labor, daily wages, piece-rate work, project work, transportation, and multiple worksites.
+
+6. PERSIAN LOCALIZATION
+
+Requirements:
+
+- Full Persian interface.
+- Correct RTL layout.
+- Persian typography.
+- Locally bundled Persian fonts with suitable licenses.
+- Jalali/Shamsi calendar.
+- Persian month names.
+- Persian currency formatting.
+- تومان as the primary displayed currency.
+- Persian number-to-words conversion.
+- Persian and Arabic character normalization.
+- Persian and English digit input normalization.
+- Iranian mobile number validation.
+- Iranian vehicle license plate formatting.
+- Persian search normalization.
+
+Use ISO/Gregorian dates internally where appropriate.
+
+Display Jalali dates to users.
+
+Test date conversion and year boundaries.
+
+Define a canonical monetary storage unit and explicit conversion rules.
+
+7. OFFLINE-FIRST ARCHITECTURE
+
+The core application must work without internet.
+
+Users must be able to start local accounting without mandatory online registration.
+
+Without internet, support:
+
+- Opening the application.
+- Adding and editing workers.
+- Creating notebooks.
+- Creating projects.
+- Creating employers.
+- Creating groups.
+- Registering work.
+- Registering payments.
+- Calculating wages.
+- Calculating balances.
+- Registering transportation.
+- Registering drivers and vehicles.
+- Registering services and trips.
+- Creating receipts.
+- Viewing reports.
+- Searching records.
+- Creating reminders.
+- Viewing historical information.
+- Creating local backups.
+- Exporting information.
+
+When internet becomes available, optional online services may:
+
+- Synchronize pending changes.
+- Upload backups if enabled.
+- Refresh subscription status.
+- Receive remote notifications.
+- Synchronize offers and campaigns.
+- Synchronize support tickets.
+- Synchronize account information.
+
+Display clear synchronization states:
+
+- همگام‌سازی شد
+- تغییرات منتظر همگام‌سازی
+- خطا در همگام‌سازی
+
+Never silently overwrite local records.
+
+Implement conflict detection, idempotency, retries, record versions, and safe synchronization.
+
+Never lose financial records due to internet interruptions.
+
+Do not lock users out of their existing financial records because of backend outages or subscription verification problems.
+
+8. LOW-COST INFRASTRUCTURE
+
+The initial development phases must not require a live backend.
+
+Do not purchase:
+
+- Servers.
+- Paid APIs.
+- Subscriptions.
+- Paid databases.
+- Paid infrastructure.
+
+Prepare cloud interfaces without requiring deployment.
+
+Use PostgreSQL-compatible architecture.
+
+Neon may be used later if appropriate, but must remain replaceable.
+
+Because the target market is Iran, avoid permanent dependency on services that may be inaccessible from Iranian networks.
+
+Prepare compatibility with Iranian hosting providers.
+
+Do not provision paid resources without explicit approval.
+
+The core accounting engine must not depend on paid artificial intelligence.
+
+Use deterministic business rules and local automation.
+
+9. MODULAR SOFTWARE ARCHITECTURE
+
+Separate:
+
+- Presentation.
+- Navigation.
+- UI components.
+- Domain models.
+- Accounting engine.
+- Application services.
+- Repository interfaces.
+- Local database.
+- Database migrations.
+- Native Android integrations.
+- Synchronization.
+- Remote API.
+- Security.
+- Reporting.
+- Feature modules.
+
+Business logic must not be placed directly inside UI components.
+
+Keep modules independent.
+
+Avoid circular dependencies.
+
+Use stable, documented interfaces.
+
+Do not introduce unnecessary frameworks or architectural complexity.
+
+10. DATA MODEL
+
+Design a normalized, extensible database.
+
+Core entities:
+
+- User
+- Person
+- Contact
+- Worker
+- Employer
+- Notebook
+- Project
+- Worksite
+- Group
+- GroupLeader
+- GroupMembership
+- ProjectMembership
+- WorkRecord
+- WorkRate
+- Payment
+- Advance
+- Debt
+- Balance
+- Settlement
+- Receipt
+- Reminder
+- Note
+- Attachment
+- FinancialAdjustment
+
+Transportation entities:
+
+- Driver
+- Vehicle
+- VehicleType
+- VehicleAssignment
+- TransportService
+- TransportRate
+- Trip
+- TransportPayment
+
+Commercial entities:
+
+- Subscription
+- SubscriptionPlan
+- Notification
+- Message
+- Offer
+- Campaign
+- Coupon
+- Entitlement
+
+Support entities:
+
+- SupportTicket
+- SupportMessage
+
+System entities:
+
+- SMSProvider
+- SMSLog
+- Backup
+- SyncQueue
+- AuditLog
+- FeatureFlag
+
+Use a unified Person model with multiple roles where appropriate.
+
+A person may be a worker, driver, employer, or group leader simultaneously.
+
+Avoid duplicate person profiles.
+
+Use stable UUIDs.
+
+Maintain creation timestamps, update timestamps, record versions, and archive states.
+
+Use foreign keys, indexes, and database transactions.
+
+Derived balances must be calculated from authoritative financial records.
+
+Do not maintain independently editable duplicate balance fields.
+
+Use database migrations for every schema change.
+
+Never reset existing user data to solve migration problems.
+
+11. WORKER MANAGEMENT
+
+Worker profile:
+
+- Full name.
+- Mobile number.
+- National ID, optional.
+- Gender.
+- Date of birth, optional.
+- City.
+- Address, optional.
+- Worker code.
+- Notes.
+- Active/inactive status.
+- Group.
+- Group leader.
+- Current project.
+- Historical projects.
+- Wage rules.
+- Work history.
+- Payment history.
+- Current balance.
+
+Search by:
+
+- Name.
+- Phone.
+- Worker code.
+- Project.
+- Group.
+
+Support archive and restoration.
+
+Workers with historical financial records must not be permanently deleted through normal UI operations.
+
+Support fast operation with 100, 500, and 1000+ workers.
+
+12. MULTIPLE NOTEBOOKS
+
+Allow users to create multiple independent accounting notebooks.
+
+Examples:
+
+- باغ‌های ۱۴۰۵
+- کارگران پروژه ساختمانی
+- باغ دامغان
+- پروژه محمدجواد
+- کارگران برداشت پسته
+
+Notebook fields:
+
+- Name.
+- Description.
+- Year.
+- Start date.
+- End date.
+- Default wage settings.
+- Projects.
+- Workers.
+- Groups.
+- Employers.
+- Transportation records.
+
+Support yearly notebooks and archive.
+
+Users must be able to switch notebooks easily.
+
+Do not mix financial records between notebooks without explicit user action.
+
+People may be reused across notebooks, but financial balances and records must remain isolated.
+
+13. PROJECT MANAGEMENT
+
+Project fields:
+
+- Project name.
+- Employer.
+- Worksite.
+- City.
+- Address.
+- Activity type.
+- Start date.
+- End date.
+- Description.
+- Notes.
+- Workers.
+- Groups.
+- Group leaders.
+- Drivers.
+- Vehicles.
+- Transportation services.
+- Total wages.
+- Total payments.
+- Transportation costs.
+- Other expenses.
+- Outstanding balance.
+- Settlement status.
+
+Examples:
+
+- باغ حسین
+- باغ علی
+- برداشت پسته ۱۴۰۵
+- پروژه ساختمانی محمدجواد
+
+Maintain historical worker and group assignments.
+
+Show project financial summaries calculated from real records.
+
+14. GROUP AND GROUP LEADER MANAGEMENT
+
+Support:
+
+- Group creation.
+- Group name.
+- Group leader.
+- Workers.
+- Male count.
+- Female count.
+- Project.
+- Wage rules.
+- Payment recipient.
+
+Example:
+
+گروه محمد
+
+10 men and 5 women.
+
+Allow bulk work entry without requiring every worker to be registered individually.
+
+Support:
+
+- Individual group members.
+- Anonymous aggregate group work.
+- Group wages.
+- Group payments.
+- Partial group payments.
+- Group balances.
+- Group settlements.
+- Group receipts.
+
+Clearly distinguish:
+
+- Individual worker balance.
+- Group balance.
+- Employer balance.
+- Project balance.
+
+Prevent double counting when group work or payments are allocated to individual workers.
+
+Do not create fake individual worker records for anonymous group work.
+
+15. WAGE ENGINE
+
+Support:
+
+1. Daily wages.
+2. Piece-rate wages.
+3. Mixed wages.
+4. Custom unit-based wages.
+
+Daily wages:
+
+- Male rate.
+- Female rate.
+- Full day.
+- Half day.
+- Part-time.
+- Absent.
+
+Piece-rate wages:
+
+- Unit.
+- Quantity.
+- Rate.
+- Total.
+
+Units:
+
+- Kilogram.
+- Box.
+- Load.
+- Meter.
+- Piece.
+- Custom unit.
+
+Support decimal quantities safely.
+
+Support bonuses and deductions.
+
+Use integer-safe monetary calculations or an explicitly selected decimal-safe arithmetic system.
+
+Never use unsafe floating-point calculations for money.
+
+Define deterministic rounding rules.
+
+16. DEFAULT WAGE RULES
+
+Allow configurable default wage rules.
+
+Example:
+
+Men: 500,000 تومان per day.
+
+Women: 400,000 تومان per day.
+
+Half day: 50%.
+
+Piece rate: configurable amount per kilogram.
+
+Allow overrides by:
+
+- Notebook.
+- Worker.
+- Group.
+- Project.
+- Date.
+- Work type.
+
+Define and document deterministic wage-rule precedence.
+
+Store historical rate snapshots in work records.
+
+Changing default rates must never modify historical calculations.
+
+Test every precedence and rounding rule.
+
+17. WORK RECORDS
+
+Work record fields:
+
+- Date.
+- Worker.
+- Group.
+- Project.
+- Worksite.
+- Work type.
+- Full day.
+- Half day.
+- Part-time.
+- Absent.
+- Quantity.
+- Unit.
+- Rate.
+- Wage.
+- Bonus.
+- Deduction.
+- Transportation allocation, if applicable.
+- Notes.
+
+Support bulk entry.
+
+Example:
+
+10 men and 5 women worked today.
+
+Calculate the amount automatically.
+
+Allow rapid registration of multiple workers.
+
+Provide confirmation before committing important financial changes.
+
+Prevent accidental duplicate work records while allowing explicitly confirmed legitimate multiple records.
+
+18. PAYMENT MANAGEMENT
+
+Support:
+
+- Cash.
+- Bank transfer.
+- Card transfer.
+- Advance.
+- Partial payment.
+- Full settlement.
+- Other payment methods.
+
+Payment fields:
+
+- Date.
+- Amount.
+- Person/group/employer.
+- Project.
+- Notebook.
+- Payment method.
+- Reference number.
+- Description.
+- Notes.
+
+Basic balance:
+
+Total earned minus total applicable payments equals remaining balance.
+
+Handle overpayments and advances explicitly.
+
+Use an auditable financial ledger.
+
+Financial transactions must be immutable through normal editing.
+
+Use reversals, adjustments, and correction records.
+
+Prevent duplicate payments.
+
+Never silently delete or overwrite financial history.
+
+19. EMPLOYER AND CLIENT ACCOUNTING
+
+Support employers who send workers to multiple clients or worksites.
+
+Example:
+
+100 workers.
+
+50 work at Hossein's farm.
+
+50 work at Ali's farm.
+
+Maintain independent employer accounts.
+
+Distinguish:
+
+- Total project cost.
+- Billed amount.
+- Received amount.
+- Outstanding receivable.
+- Settled amount.
+- Historical cost.
+
+Project costs and amounts billed to employers must remain separate concepts.
+
+Do not assume project cost automatically equals employer debt.
+
+Settled employers must not appear in active debtor lists.
+
+Maintain their complete historical records.
+
+20. OPTIONAL TRANSPORTATION MODULE
+
+Create a module called حمل‌ونقل.
+
+It must be hidden from the main dashboard unless enabled.
+
+Support:
+
+- Agricultural transportation.
+- Worker transportation.
+- Construction transportation.
+- Product transportation.
+- Equipment transportation.
+- Tractor services.
+- Truck services.
+- Motorcycle transportation.
+- General vehicle services.
+
+Users must be able to activate or deactivate the module without deleting historical data.
+
+21. DRIVER MANAGEMENT
+
+Driver profile:
+
+- Name.
+- Mobile.
+- Driver code.
+- City.
+- Address, optional.
+- Notes.
+- Active/inactive status.
+- Linked vehicles.
+- Payment history.
+- Transportation history.
+- Balance.
+
+A person may be both a worker and a driver.
+
+Reuse the unified Person model.
+
+Keep worker wages and driver service liabilities separate.
+
+22. VEHICLE MANAGEMENT
+
+Vehicle fields:
+
+- Vehicle type.
+- Brand/model, optional.
+- License plate.
+- Color, optional.
+- Owner.
+- Driver.
+- Description.
+- Active/inactive status.
+
+Vehicle types:
+
+- Truck.
+- Pickup.
+- Van.
+- Car.
+- Tractor.
+- Motorcycle.
+- Minibus.
+- Other.
+
+Allow custom vehicle types.
+
+Support Iranian license plate formatting.
+
+Maintain historical driver assignments where applicable.
+
+23. TRANSPORTATION SERVICES
+
+Transport service fields:
+
+- Date.
+- Driver.
+- Vehicle.
+- Project.
+- Worksite.
+- Service type.
+- Number of trips.
+- Outbound trips.
+- Return trips.
+- Rate per trip.
+- Total cost.
+- Related group.
+- Related workers, optional.
+- Distance, optional.
+- Start location, optional.
+- Destination, optional.
+- Notes.
+
+Example:
+
+Driver: رضا احمدی
+
+Vehicle: Tractor
+
+Project: باغ حسین
+
+Outbound trips: 3
+
+Return trips: 3
+
+Rate per trip: 700,000 تومان
+
+Total: 4,200,000 تومان
+
+Store historical service rates.
+
+Allow custom service types:
+
+- Worker transportation.
+- Product transportation.
+- Fertilizer transportation.
+- Water transportation.
+- Equipment transportation.
+- Harvest transportation.
+- Tractor work.
+- Load transportation.
+- Custom service.
+
+Each service type may have a default rate with manual override.
+
+24. TRANSPORTATION ACCOUNTING
+
+Maintain separate ledgers for:
+
+- Worker wages.
+- Driver liabilities.
+- Transportation expenses.
+- Project expenses.
+
+Example:
+
+Worker wages: 120,000,000 تومان.
+
+Transportation: 18,000,000 تومان.
+
+Tractor services: 7,000,000 تومان.
+
+Total project cost: 145,000,000 تومان.
+
+Prevent double counting of transportation expenses.
+
+Support:
+
+- Driver payments.
+- Partial driver payments.
+- Advances.
+- Final settlements.
+- Settlement history.
+
+Calculate driver balance from services and applicable payments.
+
+25. TRANSPORTATION REPORTS
+
+Support:
+
+- Driver reports.
+- Vehicle reports.
+- Project transportation reports.
+- Service counts.
+- Outbound and return counts.
+- Total transportation cost.
+- Driver debt.
+- Paid amount.
+- Remaining amount.
+- Cost per worker where allocation data exists.
+- Cost per trip.
+
+Do not calculate misleading per-worker costs when the necessary allocation data is unavailable.
+
+26. TRANSPORTATION UX
+
+Normal flow:
+
+حمل‌ونقل → ثبت سرویس
+
+Select:
+
+- Driver.
+- Vehicle.
+- Project.
+- Service type.
+
+Enter:
+
+- Outbound count.
+- Return count.
+- Rate.
+
+Display the calculated total immediately.
+
+Save.
+
+Advanced fields such as distance, origin, destination, and vehicle details must be placed under جزئیات بیشتر.
+
+The normal registration form must remain fast and simple.
+
+27. OPTIONAL MODULES
+
+Users may activate features through:
+
+فعال‌سازی امکانات
+
+or settings.
+
+Modules:
+
+- Workers.
+- Projects.
+- Groups.
+- Transportation.
+- Reports.
+- Advanced accounting.
+
+Provide an امکانات برنامه page explaining:
+
+- Available features.
+- Free features.
+- Paid features.
+- Optional modules.
+
+Do not overwhelm users with every feature at once.
+
+Do not hide valuable features so deeply that users cannot discover them.
+
+Do not display unimplemented features as operational buttons.
+
+28. DASHBOARD
+
+Create a minimal, professional dashboard.
+
+Display:
+
+- Current notebook.
+- Active workers.
+- Outstanding worker balances.
+- Work records requiring attention.
+- Upcoming reminders.
+- Recent activity.
+
+Quick actions:
+
+- ثبت کارکرد
+- ثبت پرداخت
+- افزودن کارگر
+- دفترها
+
+Show transportation shortcuts only when enabled.
+
+Dashboard values must be calculated from actual records.
+
+Do not hard-code fake statistics.
+
+Demonstration data must be explicitly identified and removable.
+
+29. GLOBAL SEARCH
+
+Search:
+
+- Workers.
+- Drivers.
+- Vehicles.
+- Projects.
+- Employers.
+- Groups.
+- Receipts.
+- Payments.
+
+Example:
+
+علی محمدی
+
+Show the relevant person, worker records, driver records, projects, payments, receipts, and balances.
+
+Use indexed searches and Persian text normalization.
+
+Respect notebook boundaries and user permissions.
+
+30. RECEIPTS
+
+Generate professional Persian receipts.
+
+Configurable header:
+
+- Company name.
+- Logo.
+- Phone.
+- Address.
+- Notebook.
+- Project.
+- Worksite.
+- Employer.
+- Group.
+- Group leader.
+- Worker.
+- Driver.
+- Vehicle, when relevant.
+
+Receipt body:
+
+- Work/service summary.
+- Quantity.
+- Rate.
+- Gross amount.
+- Advances.
+- Deductions.
+- Paid amount.
+- Remaining amount.
+- Amount in Persian words.
+- Notes.
+
+Signature areas:
+
+- Worker/driver.
+- Employer/responsible person.
+
+Support field visibility settings.
+
+Generate unique receipt numbers.
+
+Example:
+
+1405-000245
+
+Use collision-safe receipt identifiers across offline devices.
+
+Support:
+
+- PDF.
+- Print.
+- Android sharing.
+- Local file saving.
+
+Ensure correct Persian shaping and RTL rendering in PDF output.
+
+Preserve issued receipt history.
+
+31. RECEIPT TYPES
+
+Support:
+
+- Worker payment receipt.
+- Worker settlement receipt.
+- Group payment receipt.
+- Driver payment receipt.
+- Transport service receipt.
+- Project settlement receipt.
+- General payment receipt.
+
+Each template may have independent visible fields.
+
+32. NOTES AND ATTACHMENTS
+
+Allow notes on:
+
+- Worker.
+- Driver.
+- Vehicle.
+- Project.
+- Group.
+- Payment.
+- Work record.
+- Transport service.
+- Receipt.
+- Employer.
+
+Receipt option:
+
+نمایش یادداشت
+
+Private notes must never appear in printed receipts unless explicitly selected.
+
+Store attachments locally where appropriate.
+
+Do not require paid cloud storage for ordinary attachments.
+
+33. REPORTS
+
+Support:
+
+- Worker report.
+- Group report.
+- Employer report.
+- Project report.
+- Driver report.
+- Vehicle report.
+- Transportation report.
+- Payment report.
+- Debt report.
+- Settlement report.
+- Work report.
+- Monthly report.
+- Yearly report.
+
+Filters:
+
+- Date.
+- Notebook.
+- Project.
+- Worker.
+- Group.
+- Employer.
+- Driver.
+- Vehicle.
+
+Export:
+
+- PDF.
+- XLSX.
+
+Use actual Excel-compatible XLSX files where XLSX export is promised.
+
+Do not label CSV files as native Excel files.
+
+Reports must reconcile with authoritative financial records.
+
+34. IMPORT AND EXPORT
+
+Excel import:
+
+- Workers.
+- Drivers.
+- Vehicles.
+- Rates where appropriate.
+
+Excel export:
+
+- Workers.
+- Work records.
+- Payments.
+- Projects.
+- Drivers.
+- Transport services.
+- Reports.
+
+Validate imported data before committing.
+
+Show:
+
+- Valid rows.
+- Invalid rows.
+- Duplicate candidates.
+- Error descriptions.
+- Preview of changes.
+
+Use transactional imports.
+
+Do not silently overwrite existing records.
+
+35. BACKUP AND RESTORE
+
+Mandatory.
+
+Support:
+
+- Manual backup.
+- Automatic local backup where supported.
+- Backup history.
+- Restore.
+- Data transfer to a new device.
+- Secure export.
+- Optional encrypted cloud backup later.
+
+Show the last successful backup date.
+
+Warn users when backups are old.
+
+Use versioned backup formats.
+
+Validate data integrity and schema compatibility.
+
+Before restoring:
+
+- Inspect backup contents.
+- Show a clear confirmation.
+- Preserve a recoverable copy of current data.
+- Validate the restored database.
+
+Never destroy current financial records through an unverified restore.
+
+Document Android background scheduling limitations.
+
+Do not claim automatic backups succeeded unless they actually completed.
+
+36. APPLICATION LOCK
+
+Optional app lock.
+
+Methods:
+
+- PIN.
+- Biometric authentication.
+
+Automatic locking:
+
+- Immediately.
+- One minute.
+- Five minutes.
+- Never.
+
+Use secure native mechanisms.
+
+Store sensitive credentials in Android secure storage.
+
+Do not store plaintext PINs.
+
+37. REMINDERS AND LOCAL AUTOMATION
+
+Support manual reminders.
+
+Example:
+
+پرداخت ۲ میلیون تومان به علی
+
+Include date and time.
+
+Use local Android notifications.
+
+Implement deterministic smart reminders for:
+
+- Unsettled workers.
+- Unpaid employers.
+- Unpaid drivers.
+- Missing expected work records.
+- Subscription expiration.
+- Old backups.
+
+Do not require paid AI APIs.
+
+Avoid duplicate or excessive notifications.
+
+Allow users to configure reminder behavior.
+
+38. NOTIFICATION CENTER
+
+Support:
+
+- System notifications.
+- Subscription notifications.
+- Payment notifications.
+- Reminders.
+- Admin messages.
+- Targeted offers.
+- Support messages.
+- Important warnings.
+
+Display unread count and notification history.
+
+Respect user notification preferences.
+
+39. ADMIN MESSAGES
+
+Allow authorized administrators to send targeted in-app messages.
+
+Possible audiences:
+
+- Free users.
+- Paid users.
+- Expired users.
+- Pistachio employers.
+- Construction users.
+- Users in a selected city.
+- Active users.
+- Inactive users.
+- Users with many workers.
+
+Do not send irrelevant campaigns to everyone.
+
+Respect privacy and consent requirements.
+
+40. TARGETED OFFERS
+
+Create a section called پیشنهادهای شما.
+
+Example:
+
+خرید پسته با قیمت ویژه برای باغداران دامغان
+
+Users may voluntarily submit:
+
+- Name.
+- Phone.
+- City.
+- Product.
+- Quantity.
+- Notes.
+
+Advertisers receive only information voluntarily submitted for that offer.
+
+Never sell user data.
+
+Never expose private accounting information to advertisers.
+
+41. MARKETING CAMPAIGNS
+
+Admin campaign fields:
+
+- Name.
+- Title.
+- Description.
+- Image.
+- Start date.
+- End date.
+- Audience.
+- Discount.
+- Coupon.
+- Subscription plan.
+- Display frequency.
+- Active/inactive status.
+
+Example:
+
+Yalda campaign.
+
+Free users only.
+
+30% discount.
+
+Active paid users must not receive the campaign unless explicitly targeted.
+
+Use server-side targeting and eligibility checks.
+
+42. COUPONS
+
+Support coupon codes.
+
+Example:
+
+YALDA30
+
+Conditions:
+
+- Discount percentage or supported discount type.
+- Maximum uses.
+- Start/end dates.
+- Specific plans.
+- Specific audiences.
+
+Prevent duplicate or unauthorized redemption.
+
+Ensure compatibility with marketplace payment rules.
+
+43. CAMPAIGN ANALYTICS
+
+Track:
+
+- Sent.
+- Viewed.
+- Clicked.
+- Purchase page opened.
+- Purchased.
+- Conversion rate.
+- Revenue.
+
+Compare campaign performance.
+
+Define metrics clearly.
+
+Avoid collecting unnecessary personal information.
+
+44. SMS SYSTEM
+
+Provide admin-managed SMS configuration.
+
+Support:
+
+- Provider.
+- API key.
+- Sender number.
+- Test connection.
+- Enable/disable.
+- SMS balance where provider supports it.
+- Logs.
+- Failures.
+
+Use provider abstraction.
+
+Never store SMS credentials inside the APK.
+
+Possible SMS events:
+
+- Payment receipt.
+- Balance update.
+- Subscription expiration.
+- Login verification.
+- Support response.
+
+Admin can enable or disable each event.
+
+Do not fake successful SMS delivery.
+
+Implement real provider integration only when credentials and configuration are available.
+
+Do not purchase SMS services without approval.
+
+45. SUBSCRIPTIONS
+
+Support:
+
+- Free plan.
+- Paid plans.
+
+Admin controls:
+
+- Price.
+- Duration.
+- Limits.
+- Features.
+- Worker limit.
+- Notebook limit.
+- SMS allowance.
+- Advanced reports.
+- Cloud backup.
+- Advanced modules.
+
+Do not hard-code commercial configuration in Android.
+
+Store centrally verified subscription entitlements.
+
+Cache appropriate entitlement information for offline use.
+
+Document offline entitlement behavior.
+
+Existing financial records and essential data export must remain accessible after subscription expiration.
+
+46. MARKETPLACE PAYMENT
+
+Initial target:
+
+- Cafe Bazaar.
+- Myket.
+
+Verify current official marketplace documentation before implementation.
+
+Use native Android billing bridges where required.
+
+Link user identity to subscription entitlements.
+
+Verify purchases securely.
+
+Restore valid subscriptions after reinstall or login.
+
+Prevent duplicate charges.
+
+Never fake successful payment responses.
+
+Do not bypass marketplace policies.
+
+Do not declare payment integration complete until actual supported verification tests have passed.
+
+47. USER ACCOUNT
+
+Support phone-based online authentication.
+
+Profile:
+
+- Phone.
+- Name.
+- City.
+- Activity type.
+- Optional business information.
+- Subscription.
+- Registration date.
+- Last active date.
+
+Keep registration simple.
+
+Allow local accounting without an online account.
+
+Online authentication is required for cloud synchronization, subscription restoration, and remote account services.
+
+Provide a safe process for linking existing local data to an online account.
+
+48. ADMIN PANEL
+
+Build an independent responsive Persian RTL web admin panel during the backend phase.
+
+Dashboard:
+
+- Total users.
+- Free users.
+- Paid users.
+- Expired users.
+- New users today.
+- New users this week.
+- Daily active users.
+- Weekly active users.
+- Daily change.
+- Weekly change.
+- Revenue.
+- Subscriptions.
+- Expiring subscriptions.
+- SMS usage.
+- Support tickets.
+- Campaigns.
+
+Admin management:
+
+- Subscription plans.
+- Pricing.
+- Feature limits.
+- Feature flags.
+- Offers.
+- Coupons.
+- Campaigns.
+- Notifications.
+- SMS providers.
+- Support.
+- User segmentation.
+- Audit logs.
+
+Use real backend data.
+
+Do not display fake administrative statistics.
+
+49. ADMIN ROLES
+
+Support:
+
+- SUPER ADMIN.
+- SUPPORT ADMIN.
+- MARKETING ADMIN.
+- OPERATIONS ADMIN.
+
+Use least-privilege authorization.
+
+Marketing administrators must not automatically access:
+
+- Worker wages.
+- Private financial records.
+- Private notes.
+- Full phone numbers.
+
+Enforce authorization on the backend, not only in the UI.
+
+Log sensitive administrative actions.
+
+50. USER SEGMENTATION
+
+Use user-provided information and appropriate product activity.
+
+Possible segments:
+
+- Farmer.
+- Pistachio contractor.
+- Construction contractor.
+- Workshop.
+- Employer.
+- Worker count range.
+- City.
+- Activity type.
+- Free/paid status.
+- Active/inactive status.
+
+Use segmentation for relevant offers, recommendations, service improvement, and future workforce services.
+
+Never sell personal data.
+
+Do not expose financial details for marketing purposes.
+
+51. FUTURE WORKFORCE PLATFORM
+
+Prepare API boundaries for future integration with a separate workforce supply platform.
+
+Possible future flow:
+
+Accounting application → Workforce demand → Workforce platform → Worker/group supply.
+
+Do not build the workforce marketplace now.
+
+Keep products modular and independent.
+
+52. SUPPORT TICKETS
+
+Mandatory in the online service phase.
+
+Ticket fields:
+
+- Ticket number.
+- Category.
+- Priority.
+- Message.
+- Attachment.
+- Status.
+- Replies.
+- Dates.
+
+Categories:
+
+- Payment.
+- Subscription.
+- Application problem.
+- Data.
+- SMS.
+- Backup.
+- Suggestion.
+- Bug.
+- Other.
+
+Statuses:
+
+- New.
+- In progress.
+- Waiting for user.
+- Answered.
+- Closed.
+
+Notify users when support replies.
+
+Protect private attachments and messages.
+
+53. HELP CENTER
+
+Provide a built-in Persian help center.
+
+Topics:
+
+- Getting started.
+- Workers.
+- Notebooks.
+- Projects.
+- Groups.
+- Work records.
+- Payments.
+- Transportation.
+- Drivers.
+- Vehicles.
+- Receipts.
+- Backup.
+- Restore.
+- Subscriptions.
+- SMS.
+- Reports.
+- Offers.
+- Support.
+
+Use simple instructions suitable for users with low technical literacy.
+
+Make core help content available offline.
+
+54. AUDIT LOG
+
+Track important changes:
+
+- Payment reversal.
+- Payment adjustment.
+- Work correction.
+- Wage rate change.
+- Project change.
+- Settlement.
+- Subscription change.
+- Administrative configuration change.
+
+Store:
+
+- User or local actor.
+- Action.
+- Entity.
+- Previous value where appropriate.
+- New value where appropriate.
+- Date/time.
+
+Never silently modify important financial records.
+
+Protect audit logs against unauthorized modification.
+
+55. SECURITY
+
+Requirements:
+
+- HTTPS for remote communication.
+- Secure authentication.
+- Role-based authorization.
+- Tenant and account isolation.
+- Secure native credential storage.
+- Encrypted sensitive data where appropriate.
+- No secrets in APK assets.
+- No API keys in source code.
+- No hard-coded production credentials.
+- Secure admin endpoints.
+- Secure subscription verification.
+- Secure SMS credentials.
+- Input validation.
+- Safe database queries.
+- Audit logs.
+- Dependency security review.
+- Secure backup handling.
+
+Do not commit signing keys or production secrets to GitHub.
+
+Use environment variables and secure server configuration.
+
+Request approval before destructive operations.
+
+56. FINANCIAL ACCURACY
+
+Financial correctness is mandatory.
+
+Use integer-safe or decimal-safe calculations.
+
+Define:
+
+- Canonical monetary unit.
+- Display conversion.
+- Quantity precision.
+- Rounding rules.
+- Wage precedence.
+- Payment allocation.
+- Reversal rules.
+- Settlement rules.
+
+Historical transactions must not change when default settings change.
+
+Separate:
+
+- Worker liabilities.
+- Group liabilities.
+- Employer receivables.
+- Driver liabilities.
+- Transportation expenses.
+- Project expenses.
+
+Prevent double counting.
+
+Test every important financial calculation.
+
+57. PREMIUM VISUAL DESIGN
+
+Use relevant App Factory design skills.
+
+Brand direction:
+
+- Primary color: premium purple.
+- Secondary colors: restrained neutrals.
+- Professional.
+- Modern.
+- Minimal.
+- Friendly.
+- Trustworthy.
+- Distinctive.
+
+Create a unique visual identity for حساب‌یار کارگر.
+
+Do not copy the visual identity of unrelated applications.
+
+Create a documented design system:
+
+- Color tokens.
+- Typography.
+- Spacing.
+- Icons.
+- Buttons.
+- Inputs.
+- Dialogs.
+- Bottom sheets.
+- Financial summary cards.
+- Lists.
+- Tables.
+- Empty states.
+- Loading states.
+- Error states.
+- Success states.
+- Confirmation dialogs.
+- Bottom navigation.
+- Right-side navigation drawer where appropriate.
+
+Support:
+
+- Light theme.
+- Dark theme.
+- System theme.
+- Android safe areas.
+- Android system back behavior.
+- Keyboard interactions.
+- Responsive screen sizes.
+- Accessible contrast.
+- Large touch targets.
+- Smooth lightweight animations.
+
+Avoid:
+
+- Generic AI-generated dashboards.
+- Excessive gradients.
+- Unnecessary glass effects.
+- Too many cards.
+- Tiny text.
+- Crowded layouts.
+- Excessive colors.
+- Complicated accounting terminology.
+- Heavy animations.
+- Decorative complexity that reduces usability.
+
+Money-related values must have strong visual hierarchy.
+
+Use Playwright screenshots and visual QA at multiple screen sizes.
+
+58. FIRST-TIME USER EXPERIENCE
+
+Flow:
+
+Splash → Local setup or online login → Basic profile → Activity type → First notebook → Optional first project → First worker → Dashboard.
+
+Allow skipping optional steps.
+
+Do not require internet for local setup.
+
+Do not create a long onboarding process.
+
+Provide a professional splash screen and simple onboarding.
+
+Do not populate production accounts with fake records.
+
+59. MAIN NAVIGATION
+
+Primary bottom navigation:
+
+- خانه
+- دفترها
+- کارگران
+- گزارش‌ها
+- امکانات
+
+Inside امکانات:
+
+- پروژه‌ها
+- گروه‌ها
+- کارفرماها
+- حمل‌ونقل
+- راننده‌ها
+- وسایل نقلیه
+- رسیدها
+- یادآوری‌ها
+- پشتیبان‌گیری
+- پیشنهادها
+- پشتیبانی
+- اشتراک
+- تنظیمات
+- راهنما
+
+Keep navigation simple.
+
+Use clear labels.
+
+Important actions must not rely on icons alone.
+
+Only expose implemented and functional operational features.
+
+60. PERFORMANCE
+
+Support smooth operation with:
+
+- 100 workers.
+- 500 workers.
+- 1000+ workers.
+- 5000+ historical records.
+- Large payment histories.
+- Large transportation histories.
+
+Use:
+
+- Indexed queries.
+- Pagination.
+- Lazy loading.
+- Efficient rendering.
+- Limited memory consumption.
+- Appropriate database transactions.
+
+Do not load entire large datasets into memory unnecessarily.
+
+Optimize for budget Android devices.
+
+Avoid unnecessary external dependencies.
+
+Measure actual performance instead of inventing results.
+
+61. FEATURE FLAGS AND CONFIGURATION
+
+Implement feature flags such as:
+
+- TRANSPORT_ENABLED
+- SMS_ENABLED
+- OFFERS_ENABLED
+- CAMPAIGNS_ENABLED
+- BACKUP_ENABLED
+- ADVANCED_REPORTS_ENABLED
+- REMINDERS_ENABLED
+
+Do not hard-code configurable commercial values:
+
+- Subscription prices.
+- Plan limits.
+- SMS templates.
+- Campaigns.
+- Offer text.
+- Notification content.
+- SMS provider settings.
+- Feature limits.
+
+Allow authorized administration of remote business configuration.
+
+Local user wage rules and accounting settings must remain under the user's control.
+
+Remote feature flags must not delete existing financial data or prevent essential data recovery.
+
+62. API DESIGN
+
+Create documented, versioned APIs during the backend phase.
+
+Example:
+
+/api/v1/
+
+Include:
+
+- Authentication.
+- Users.
+- Workers.
+- Drivers.
+- Vehicles.
+- Notebooks.
+- Projects.
+- Groups.
+- Work records.
+- Payments.
+- Transport services.
+- Reports.
+- Receipts.
+- Subscriptions.
+- Notifications.
+- Offers.
+- Campaigns.
+- SMS.
+- Support.
+- Backup.
+- Sync.
+- Audit.
+
+Use consistent validation, error responses, pagination, authentication, and authorization.
+
+Do not deploy the backend before approval.
+
+63. SYNCHRONIZATION ARCHITECTURE
+
+Use a durable offline queue.
+
+Each pending operation should include:
+
+- Local ID.
+- UUID.
+- Entity type.
+- Operation.
+- Timestamp.
+- Version.
+- Sync status.
+- Idempotency key.
+- Retry information.
+
+Support:
+
+- Create.
+- Update.
+- Archive.
+- Reversal.
+- Approved deletion where appropriate.
+
+Prevent duplicate server writes.
+
+Use conflict detection.
+
+Do not use blind last-write-wins behavior for financial records.
+
+Never lose local data because of network interruption.
+
+Keep synchronization separate from the accounting engine.
+
+64. TESTING REQUIREMENTS
+
+Use relevant App Factory testing skills.
+
+Create automated tests for:
+
+- Daily wages.
+- Male/female wage rates.
+- Full-day work.
+- Half-day work.
+- Part-time work.
+- Piece-rate work.
+- Mixed wages.
+- Custom units.
+- Wage-rule precedence.
+- Historical rate preservation.
+- Group work.
+- Anonymous group work.
+- Group payments.
+- Prevention of double counting.
+- Employer receivables.
+- Settled employer exclusion from debtor lists.
+- Advances.
+- Partial payments.
+- Duplicate payment prevention.
+- Financial reversals.
+- Driver payments.
+- Transportation calculations.
+- Outbound and return services.
+- Vehicle assignment.
+- Notebook isolation.
+- Database migrations.
+- Offline persistence.
+- Application restart.
+- Synchronization.
+- Conflict handling.
+- Backup and restore.
+- Receipt generation.
+- Persian date handling.
+- Excel import/export.
+- Subscription restoration.
+- Campaign targeting.
+- SMS integration.
+- Permissions.
+- Large datasets.
+- Responsive design.
+- Android integrations.
+
+Use realistic Persian test data.
+
+Keep test data separate from production data.
+
+Never mark a feature as verified unless its relevant tests were executed successfully.
+
+65. SAMPLE DATA
+
+Use realistic Persian names for testing:
+
+Workers:
+
+- علی محمدی
+- رضا احمدی
+- محمد رضایی
+- حسین کریمی
+
+Projects:
+
+- باغ حسین
+- باغ علی
+- برداشت پسته ۱۴۰۵
+- پروژه ساختمانی محمدجواد
+
+Groups:
+
+- گروه محمد
+- گروه رضا
+
+Drivers:
+
+- رضا احمدی
+- محمد کریمی
+
+Vehicles:
+
+- Tractor.
+- Truck.
+- Pickup.
+
+Sample data must never be confused with real user records.
+
+66. DEVELOPMENT ROADMAP
+
+Do not generate the entire application blindly in one execution.
+
+Implement the product in controlled phases.
+
+Phase 0 — Architecture and preparation
+
+- Inspect App Factory.
+- Initialize the accounting/Android project structure.
+- Preserve this complete specification.
+- Design the architecture.
+- Define module boundaries.
+- Design the normalized database.
+- Define the financial ledger.
+- Define financial calculation rules.
+- Define wage-rule precedence.
+- Identify reusable components.
+- Define acceptance criteria.
+- Establish testing strategy.
+- Record project decisions.
+
+Phase 1 — Application foundation
+
+- Vite application.
+- Capacitor Android configuration.
+- Persian RTL design system.
+- Premium purple visual identity.
+- Responsive navigation.
+- Light and dark themes.
+- Local database adapters.
+- Initial database migrations.
+- Local onboarding.
+- Settings.
+- Notebook creation.
+- Functional dashboard foundation.
+
+Phase 2 — Core records
+
+- People.
+- Workers.
+- Notebooks.
+- Projects.
+- Employers.
+- Groups.
+- Group leaders.
+- Search.
+- Archive.
+- Historical memberships.
+
+Phase 3 — Financial engine
+
+- Wage rules.
+- Daily work.
+- Piece-rate work.
+- Mixed work.
+- Bulk group work.
+- Payments.
+- Advances.
+- Balances.
+- Employer receivables.
+- Settlements.
+- Financial adjustments.
+- Audit logs.
+
+Phase 4 — Receipts and reports
+
+- Worker reports.
+- Group reports.
+- Employer reports.
+- Project reports.
+- Financial reports.
+- PDF generation.
+- Printing.
+- Sharing.
+- Excel import/export.
+
+Phase 5 — Transportation
+
+- Drivers.
+- Vehicles.
+- Vehicle assignments.
+- Services.
+- Trips.
+- Rates.
+- Driver payments.
+- Settlements.
+- Transportation reports.
+
+Phase 6 — Reliability and device features
+
+- Local backup.
+- Restore.
+- Device migration.
+- PIN lock.
+- Biometrics.
+- Local reminders.
+- Android notifications.
+- Performance testing.
+- Offline testing.
+
+Provide basic recoverable data export and safe migration handling before earlier phases are used with real financial records.
+
+Phase 7 — Backend and synchronization
+
+- Secure REST API.
+- PostgreSQL schema.
+- Authentication.
+- User accounts.
+- Offline synchronization.
+- Conflict handling.
+- Cloud backup.
+- Central configuration.
+
+Do not provision infrastructure without approval.
+
+Phase 8 — Commercial and administration
+
+- Admin panel.
+- Admin roles.
+- Subscriptions.
+- Marketplace billing.
+- Feature flags.
+- Notifications.
+- Offers.
+- Coupons.
+- Campaigns.
+- SMS.
+- Support.
+- Analytics.
+
+Phase 9 — Production preparation
+
+- Complete regression testing.
+- Financial accuracy testing.
+- Security review.
+- Performance optimization.
+- Android device testing.
+- Release APK/AAB preparation.
+- Marketplace compliance review.
+- Deployment documentation.
+- User documentation.
+
+After each phase:
+
+1. Build.
+2. Run.
+3. Test.
+4. Fix.
+5. Verify.
+6. Document.
+7. Commit changes.
+8. Report progress in Persian.
+
+Do not automatically start the next phase without my approval.
+
+67. MOBILE DEVELOPMENT WORKFLOW
+
+I primarily work through my Android phone and Codex Cloud.
+
+Make development results easy to inspect from a phone.
+
+After each relevant UI phase, provide where supported:
+
+- Mobile screenshots.
+- Browser preview instructions.
+- Downloadable browser-preview build.
+- Debug APK when appropriate.
+- Simple Persian testing instructions.
+
+Keep the application buildable from the GitHub repository.
+
+Do not require me to manually edit complex code.
+
+When an environment limitation prevents preview or APK creation, report it clearly.
+
+Do not invent download links or claim builds exist when they do not.
+
+68. TOKEN OPTIMIZATION
+
+Follow App Factory token optimization standards.
+
+- Load only relevant skills.
+- Keep AGENTS.md concise.
+- Maintain short current project status.
+- Use targeted file inspection.
+- Avoid repeatedly scanning the entire repository.
+- Avoid reading dependency directories.
+- Avoid reading generated build files unnecessarily.
+- Avoid unnecessary MCP calls.
+- Avoid unnecessary parallel agents.
+- Reuse verified components.
+- Prefer incremental changes.
+- Do not rewrite unrelated modules.
+- Summarize large logs.
+- Run targeted tests before full regression tests.
+- Avoid repeatedly explaining completed work.
+- Use the lowest suitable reasoning effort where configurable.
+
+Do not sacrifice financial correctness, security, or reliability to save tokens.
+
+Measure token efficiency where possible.
+
+Never invent token savings percentages.
+
+69. REQUIRED DELIVERABLES
+
+The final product must include:
+
+- Complete modular HTML/CSS/JavaScript source.
+- Vite configuration.
+- Capacitor Android project.
+- Native SQLite integration.
+- Database migrations.
+- Browser preview capability.
+- Build scripts.
+- Automated tests.
+- Debug APK.
+- Release APK/AAB configuration.
+- Backend project when implemented.
+- Admin panel when implemented.
+- API documentation.
+- Environment configuration example.
+- Deployment documentation.
+- Security documentation.
+- Testing documentation.
+- Persian user guide.
+- Architecture documentation.
+- Project memory.
+- Release history.
+
+The project must be buildable.
+
+Do not commit production secrets or private signing keys.
+
+70. COMPLETE PRODUCT ACCEPTANCE SCENARIO
+
+Before declaring the entire product complete, verify this real-world scenario.
+
+A farm contractor creates:
+
+Notebook:
+
+باغ‌های ۱۴۰۵
+
+Project:
+
+باغ حسین
+
+Adds 50 workers.
+
+Creates group محمد.
+
+Registers 10 men and 5 women.
+
+Defines male and female daily wage rates.
+
+Registers one day of group work.
+
+Registers a tractor driver and tractor with license plate.
+
+Registers:
+
+3 outbound trips.
+
+3 return trips.
+
+700,000 تومان per trip.
+
+Expected transportation total:
+
+4,200,000 تومان.
+
+Calculates:
+
+- Worker wages.
+- Group wages.
+- Driver costs.
+- Transportation expenses.
+- Project costs.
+- Payments.
+- Remaining balances.
+
+Generates:
+
+- Worker receipt.
+- Group receipt.
+- Driver receipt.
+- Project report.
+
+Turns off internet.
+
+Adds more work and payment records.
+
+The application continues functioning.
+
+Restarts the application.
+
+All records remain available.
+
+Internet returns.
+
+Pending records synchronize safely without duplicates.
+
+Creates a backup.
+
+Restores the backup on another test environment.
+
+Verifies data integrity.
+
+Admin sees the correct Free/Paid subscription status.
+
+Admin creates a Yalda campaign:
+
+30% discount.
+
+Free users only.
+
+Active paid users do not receive it.
+
+Admin sends a targeted in-app notification.
+
+User opens the notification.
+
+User creates a support ticket.
+
+Support replies.
+
+User receives the reply notification.
+
+Verify the entire system coherently.
+
+Clearly identify any scenario that cannot be tested because of missing external credentials, infrastructure, marketplace access, or physical Android devices.
+
+71. FINAL PRODUCT PRINCIPLE
+
+The product must make complicated workforce accounting feel simple.
+
+The most important questions are:
+
+این کارگر یا گروه چقدر کار کرده، چقدر باید بگیرد، چقدر پرداخت شده و چقدر باقی مانده؟
+
+این پروژه چقدر هزینه داشته، چقدر پرداخت شده و چقدر باقی مانده؟
+
+چه راننده‌ای، با چه وسیله‌ای، چند سرویس انجام داده، چقدر باید دریافت کند و چقدر پرداخت شده؟
+
+Build the system around these questions.
+
+The application must be trustworthy enough to manage real financial records.
+
+Never sacrifice data integrity, offline reliability, simplicity, or security for visual complexity.
+
+72. FIRST EXECUTION — START NOW
+
+Start with Phase 0 only.
+
+Perform the following:
+
+1. Verify the Hasbdarkarkar repository.
+2. Verify App Factory skills and components.
+3. Save this complete master specification.
+4. Initialize the appropriate project structure according to actual App Factory documentation.
+5. Select the relevant architecture, accounting, Android, Persian UI, security, and testing skills.
+6. Design the database schema.
+7. Design the financial ledger.
+8. Define wage calculation and payment allocation rules.
+9. Define module boundaries.
+10. Identify reusable App Factory components.
+11. Establish the phased development roadmap.
+12. Establish acceptance criteria.
+13. Prepare project memory.
+14. Validate the initial architecture and configuration.
+15. Commit the completed preparation work.
+16. Report the results in Persian.
+
+Your Persian report must include:
+
+- App Factory skills successfully discovered.
+- Skills selected for Phase 0.
+- Reusable components identified.
+- Final technology stack.
+- Proposed repository structure.
+- Database architecture.
+- Financial calculation architecture.
+- Development roadmap.
+- Completed work.
+- Executed tests.
+- Failed or unavailable tests.
+- Remaining risks.
+- Decisions requiring my approval.
+- Next phase requirements.
+
+Do not begin Phase 1 without my approval.
+
+Do not attempt to build the entire application in this execution.
+
+Do not create paid infrastructure.
+
+Do not modify unrelated repositories.
+
+Do not invent successful test results.
+
+Continue development incrementally until the complete product is implemented and verified.

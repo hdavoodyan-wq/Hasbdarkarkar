@@ -1,0 +1,31 @@
+body {
+  font:
+    1.1rem/1.7 system-ui,
+    sans-serif;
+  margin: 0;
+  color: #192722;
+  background: #fafafa;
+}
+main {
+  max-inline-size: 34rem;
+  margin-inline: auto;
+  padding: 1.25rem;
+}
+textarea,
+button {
+  font: inherit;
+  display: block;
+  margin-block: 0.6rem;
+}
+textarea {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 6rem;
+}
+button {
+  padding: 0.4rem 1rem;
+}
+#saved {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

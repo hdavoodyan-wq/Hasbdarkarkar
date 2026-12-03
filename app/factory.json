@@ -1,0 +1,7 @@
+{
+  "factory": "1.0.0",
+  "profile": "android",
+  "components": {
+    "persian-locale": "1.0.0"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+test-results/
+.env
+.env.*
+*.keystore
+*.jks
+local.properties
