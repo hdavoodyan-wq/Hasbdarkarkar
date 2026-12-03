@@ -1,0 +1,6 @@
+kit_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+export JAVA_HOME="${JAVA_HOME:-$kit_root/.tools/jdk}"
+export ANDROID_HOME="${ANDROID_HOME:-$kit_root/.tools/android}"
+export GRADLE_USER_HOME="${GRADLE_USER_HOME:-$kit_root/.tools/gradle}"
+export ANDROID_USER_HOME="${ANDROID_USER_HOME:-$kit_root/.tools/android-user}"
+export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"

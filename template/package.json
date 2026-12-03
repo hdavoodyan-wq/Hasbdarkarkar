@@ -1,0 +1,32 @@
+{
+  "name": "persian-android-starter",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "npm run test:unit",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "android:sync": "cap sync android"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "eslint": "10.16.0",
+    "fake-indexeddb": "6.2.8",
+    "globals": "17.15.0",
+    "prettier": "3.10.2",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": "^24.0.0"
+  }
+}

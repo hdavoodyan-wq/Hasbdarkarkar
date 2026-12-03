@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+source "$root/bin/android-env"
+[[ $(uname -sm) == 'Linux x86_64' ]]
+df -h "$root"
+[[ -w "$root" ]]
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+if [[ ! -x "$JAVA_HOME/bin/javac" ]]; then
+  curl -fLsS --retry 2 'https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz' -o "$tmp/jdk"
+  echo "bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e  $tmp/jdk" | sha256sum -c
+  mkdir -p "$JAVA_HOME"
+  tar xzf "$tmp/jdk" --strip-components=1 -C "$JAVA_HOME"
+fi
+if [[ ! -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]]; then
+  curl -fLsS --retry 2 https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip -o "$tmp/tools"
+  echo "004febf4fc1c08a429c3a8bb9811ce5b48c69652  $tmp/tools" | sha1sum -c
+  unzip -q "$tmp/tools" -d "$tmp/sdk"
+  mkdir -p "$ANDROID_HOME/cmdline-tools"
+  mv -T "$tmp/sdk/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+fi
+sdkmanager --sdk_root="$ANDROID_HOME" 'platform-tools' 'platforms;android-36' 'build-tools;35.0.0'

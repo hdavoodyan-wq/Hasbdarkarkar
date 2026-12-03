@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Snapshot user skills only when explicitly invoked. Never replace local changes."""
+from pathlib import Path
+import shutil
+root = Path(__file__).resolve().parents[1]
+for skill in sorted((root/".agents/skills").iterdir()):
+    dest = Path.home()/".agents/skills"/skill.name
+    dest.mkdir(parents=True,exist_ok=True)
+    text = (skill/"SKILL.md").read_text()
+    for doc in ("engineering","design","efficiency"):
+        rel = "../../../standards/"+doc+".md"
+        if rel in text:
+            text=text.replace(rel,"references/"+doc+".md")
+            target=dest/"references"/(doc+".md")
+            target.parent.mkdir(exist_ok=True)
+            data=(root/"standards"/(doc+".md")).read_bytes()
+            if target.exists() and target.read_bytes()!=data: raise SystemExit(f"Conflict: {target}")
+            if not target.exists(): target.write_bytes(data)
+    target=dest/"SKILL.md"
+    if target.exists() and target.read_text()!=text: raise SystemExit(f"Conflict: {target}")
+    if not target.exists(): target.write_text(text)

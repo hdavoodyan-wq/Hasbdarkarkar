@@ -1,0 +1,15 @@
+.tools/
+**/node_modules/
+**/test-results/
+artifacts/
+node_modules/
+test-results/
+.env
+.env.*
+*.keystore
+*.jks
+local.properties
+
+*.pem
+*.p12
+.tools

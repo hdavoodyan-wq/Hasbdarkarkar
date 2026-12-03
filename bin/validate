@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import json,re,subprocess
+root=Path(__file__).resolve().parents[1]
+seen=set()
+for file in sorted((root/".agents/skills").glob("*/SKILL.md")):
+    meta=re.match(r"---\nname: ([a-z0-9-]+)\ndescription: ([^\n]+)\n---\n",file.read_text())
+    assert meta and meta[1]==file.parent.name and meta[1] not in seen,file
+    seen.add(meta[1])
+    for link in re.findall(r"\]\(([^)]+)\)",file.read_text()):
+        assert (file.parent/link).is_file(),link
+assert len(seen)==27
+for name in "AGENTS PROJECT ARCHITECTURE STATUS TASKS CHANGELOG BUGS DESIGN_SYSTEM SECURITY TESTING".split():
+    assert (root/"template"/(name+".md")).stat().st_size>0
+mods=list((root/"components").glob("*/package.json"))
+assert len(mods)==22
+for item in mods:
+    meta=json.loads(item.read_text())
+    assert meta["name"].endswith("/"+item.parent.name) and re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+",meta["version"])
+for name in ("bootstrap","install-skills","validate","compare-runs"):
+    compile((root/"bin"/name).read_text(), name, "exec")
+for name in ("android-env","android-tools","build-debug","doctor","new-project"):
+    subprocess.run(["bash","-n",root/"bin"/name],check=True)
+subprocess.run(["node","--test","tests/components.test.mjs"],cwd=root,check=True)
+print("Validated 27 skills, linked resources, 22 components, ten memory files and scripts")

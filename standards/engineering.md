@@ -1,0 +1,5 @@
+# Engineering checks
+Map entry point → state → storage/API → UI. Record module ownership and invariants. Test retry, invalid input, concurrency and migration when applicable. Put privileged authorization and billing verification on a trusted server. Never store service keys in WebView bundles. Treat offline writes as durable queued operations with stable IDs. Document conflicts, recovery and retention.
+Use a release tag, exact dependency lock and app-specific signing configuration. For a controlled update compare tagged versions, copy only chosen modules, record their versions, run regressions and keep rollback available. For Iran verify current official Cafe Bazaar/Myket seller and SDK documentation before integrating billing or publishing. Record source, market, date, SKU, settlement currency and test procedure. Evaluate local hosting availability, latency and cost with the user's requirements before provisioning.
+
+For a regression, preserve the previously failing case as a narrowly scoped test. Run adjacent success/failure paths and record the smallest test command that exercises the fix.

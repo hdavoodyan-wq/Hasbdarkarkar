@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Initialize an independent project snapshot."""
+import argparse, json, shutil
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument("profile", choices="android accounting education game ai html website".split())
+parser.add_argument("destination", type=Path)
+parser.add_argument("--component", action="append", default=[], choices=sorted(p.name for p in (root/"components").iterdir()))
+parser.add_argument("--id", default=None)
+parser.add_argument("--name", default=None)
+args = parser.parse_args()
+dest = args.destination.resolve()
+if dest == root or any(p in dest.parents or dest == p for p in (root/"template",root/"components",root/".agents",root/"bin",root/"standards",root/".git")):
+    parser.error("Choose a new project directory")
+import re
+if args.profile == "android" and not args.id:
+    parser.error("Android requires --id with a unique reverse-domain identifier")
+if args.id and not re.fullmatch(r"[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)+",args.id):
+    parser.error("Invalid application ID")
+dest.mkdir(parents=True,exist_ok=False)
+def copy(source,target):
+    shutil.copytree(source,target,dirs_exist_ok=True,ignore=shutil.ignore_patterns("node_modules","test-results","android","web-package-lock.json"))
+copy(root/"template",dest)
+copy(root/".agents",dest/".agents")
+copy(root/"standards",dest/"standards")
+if args.profile=="android":
+    config=dict(appId=args.id,appName=args.name or dest.name,webDir="www")
+    (dest/"capacitor.config.json").write_text(json.dumps(config,ensure_ascii=False,indent=2)+"\n")
+else:
+    (dest/"capacitor.config.json").unlink()
+    package=json.loads((dest/"package.json").read_text())
+    package["dependencies"]={}
+    del package["devDependencies"]["@capacitor/cli"]
+    del package["scripts"]["android:sync"]
+    (dest/"package.json").write_text(json.dumps(package,indent=2)+"\n")
+    shutil.copyfile(root/"standards/web-package-lock.json",dest/"package-lock.json")
+    instructions="".join(line for line in (dest/"AGENTS.md").read_text().splitlines(True) if not line.startswith("After native changes"))
+    (dest/"AGENTS.md").write_text(instructions)
+versions={}
+for name in set(args.component):
+    copy(root/"components"/name,dest/"www/modules"/name)
+    versions[name]=json.loads((dest/"www/modules"/name/"package.json").read_text())["version"]
+(dest/"factory.json").write_text(json.dumps(dict(factory=(root/"VERSION").read_text().strip(),profile=args.profile,components=versions),indent=2)+"\n")
+(dest/"PROJECT.md").write_text(f"# {args.name or dest.name}\n\nنوع پروژه: {args.profile}\n\nهدف، مخاطب و معیار پذیرش را از شرح پروژه ثبت کنید.\n")
+if args.profile!="android":
+    (dest/"ARCHITECTURE.md").write_text("# Architecture\n\nStatic HTML, CSS and JavaScript in www. Storage uses the project origin's IndexedDB. Serve independent web apps from separate origins. Add a backend only when the product requires it.\n")

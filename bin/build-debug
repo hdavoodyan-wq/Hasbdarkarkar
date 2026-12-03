@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname "$0")/android-env"
+cd "${1:?Usage: build-debug PROJECT_DIRECTORY}/android"
+# Forward the managed proxy host and port to Java without printing credentials.
+python3 - <<'PY'
+import os
+from pathlib import Path
+from urllib.parse import urlparse
+args = ["bash", "gradlew"]
+for scheme in ("http", "https"):
+    proxy = urlparse(os.environ.get(scheme.upper() + "_PROXY", ""))
+    if proxy.hostname:
+        args += [f"-D{scheme}.proxyHost={proxy.hostname}", f"-D{scheme}.proxyPort={proxy.port or 80}"]
+if Path("/etc/ssl/certs/java/cacerts").is_file():
+    args.append("-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts")
+args += ["--no-daemon", "--max-workers=2", "assembleDebug"]
+os.execvp("bash", args)
+PY
+test -s app/build/outputs/apk/debug/app-debug.apk

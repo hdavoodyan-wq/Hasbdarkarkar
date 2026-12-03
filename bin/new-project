@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -eu
+exec "$(dirname "$0")/bootstrap" android "${1:?destination}" --id "${2:?application id}" --name "${3:?display name}"

@@ -1,0 +1,3 @@
+Inspect the nearest project instructions and the file relevant to the task. Use rg with a path or symbol before widening a search. Open only the skill needed. Use MCP or additional agents only when the task needs them.
+Keep each application, database, dependency lock and signing identity isolated. Prefer existing modules and incremental edits. Run relevant checks after each meaningful change and report the command, outcome and any unverified behavior.
+Keep credentials, tokens, private data and signing keys out of logs, prompts, source and client bundles. Ask before destructive operations. Use free tools and do not purchase or provision paid resources. Update only the memory documents affected by the change.
