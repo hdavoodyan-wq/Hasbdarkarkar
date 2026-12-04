@@ -1,3 +1,4 @@
+import { ledgerMigration, nativeLedger } from "../finance/storage.js";
 import { directoryMigration, nativeDirectory } from "./directory.js";
 import { CapacitorSQLite, SQLiteConnection } from "@capacitor-community/sqlite";
 export async function nativeRepository() {
@@ -12,18 +13,20 @@ export async function nativeRepository() {
       ],
     },
     directoryMigration,
+    ledgerMigration,
   ]);
   const db = await sqlite.createConnection(
     database,
     false,
     "no-encryption",
-    2,
+    3,
     false,
   );
   await db.open();
   const pref = "INSERT OR REPLACE INTO settings (key,value) VALUES (?,?)";
   return {
     ...nativeDirectory(db),
+    ...nativeLedger(db),
     list: async () =>
       (await db.query("SELECT id,name,description,activity,created FROM books"))
         .values,

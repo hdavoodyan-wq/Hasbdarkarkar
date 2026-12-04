@@ -23,3 +23,7 @@ Phase 0 verification also checked all 72 original specification headings in sequ
 ## Phase 2
 
 Three Vitest cases and seven Playwright cases passed. Tests covered migration from browser schema 1, person reuse, notebook boundaries, stale revisions, historical assignments, archive/restore across reload and searching 1,000 generated workers with Persian digits. The directory renders 40 records initially. Scoped queries currently read the active notebook's directory and local person registry into memory; performance on budget Android hardware remains unmeasured. Native Capacitor sync passed; no device run or Android package build.
+
+## Combined finance and reporting preview
+
+Vitest covers exact fractional wages and large money values, precedence, advance application, settlement, receivables, reversal, FIFO allocation, replay/sequence conflicts, authenticated recovery, and duplicate restore rollback. Playwright posts a 500,000 toman wage and a 200,000 toman payment, reloads, verifies 300,000 on the receipt, renders a PDF, downloads XLSX and reads its report rows with ExcelJS. This suite does not establish physical Android print/share support or certify the ledger for commercial use. Browser reports currently read all journal rows in the selected notebook. Book recovery is additive; any ID collision aborts the transaction.

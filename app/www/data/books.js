@@ -1,3 +1,4 @@
+import { migrateLedger, browserLedger } from "../finance/storage.js";
 import { installDirectory, browserDirectory } from "./directory.js";
 import { normalizeName } from "./normalize.js";
 export function newBook(name, description = "", activity = "عمومی") {
@@ -19,9 +20,10 @@ export async function browserRepository(
   name = "hesabyar-preview-v1",
 ) {
   const db = await new Promise((ok, fail) => {
-    const req = indexedDB.open(name, 2);
+    const req = indexedDB.open(name, 3);
     req.onupgradeneeded = (event) => {
-      installDirectory(req.result);
+      migrateLedger(req.result);
+      if (event.oldVersion < 2) installDirectory(req.result);
       if (event.oldVersion === 0) {
         const books = req.result.createObjectStore("books", { keyPath: "id" });
         books.createIndex("name", "name", { unique: true });
@@ -42,6 +44,7 @@ export async function browserRepository(
   }
   return {
     ...browserDirectory(db),
+    ...browserLedger(db),
     list: () =>
       transaction(["books"], "readonly", (tx) => {
         const r = tx.objectStore("books").getAll();

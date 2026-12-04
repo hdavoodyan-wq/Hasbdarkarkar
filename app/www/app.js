@@ -1,3 +1,5 @@
+import { unseal } from "./finance/recovery.js";
+import { showFinance } from "./finance/screen.js";
 import { showDirectory } from "./features/directory.js";
 import "@fontsource-variable/vazirmatn";
 import "./style.css";
@@ -54,7 +56,7 @@ function notice(msg) {
   $("#notice").textContent = msg;
 }
 const route = () =>
-  ["books", "settings", "directory"].includes(location.hash.slice(1))
+  ["books", "settings", "directory", "finance"].includes(location.hash.slice(1))
     ? location.hash.slice(1)
     : "home";
 let repo,
@@ -112,6 +114,7 @@ async function render() {
     books: "دفترهای من",
     settings: "تنظیمات",
     directory: "افراد و پروژه‌ها",
+    finance: "حساب و گزارش",
   }[r];
   document.querySelectorAll("nav a").forEach((a) => {
     if (a.hash === "#" + r) a.setAttribute("aria-current", "page");
@@ -152,6 +155,8 @@ async function render() {
         );
       view.querySelector(".hero")?.after(summary);
     }
+  } else if (r === "finance") {
+    await showFinance(view, repo, active);
   } else if (r === "directory") {
     await showDirectory(view, repo, active);
   } else if (r === "books") {
@@ -165,6 +170,39 @@ async function render() {
       '<section class="panel"><h2>نمایش برنامه</h2><label>حالت نمایش<select id="appearance"><option value="system">همراه دستگاه</option><option value="light">روشن</option><option value="dark">تیره</option></select></label></section><section class="panel"><h2>خروجی دفترها</h2><p>نام، نوع فعالیت و توضیحات دفترها در یک فایل JSON ذخیره می‌شود.</p><button class="primary" id="export">' +
       icon("download") +
       " دریافت اطلاعات دفترها</button></section>";
+    const recovery = document.createElement("button");
+    recovery.className = "secondary";
+    recovery.textContent = "بازیابی دفتر از فایل رمزدار";
+    view.append(recovery);
+    recovery.onclick = () => {
+      const file = document.createElement("input");
+      file.type = "file";
+      file.accept = ".json";
+      file.onchange = async () => {
+        try {
+          if (!file.files[0]) return;
+          const password = window.prompt("رمز فایل پشتیبان");
+          if (!password) return;
+          const data = await unseal(await file.files[0].text(), password);
+          if (
+            !window.confirm(
+              "افزودن دفتر «" +
+                data.book.name +
+                "» با " +
+                data.journal.length +
+                " سند؟",
+            )
+          )
+            return;
+          await repo.restoreBook(data);
+          location.hash = "home";
+          notice("دفتر بازیابی شد.");
+        } catch (err) {
+          notice(err.message);
+        }
+      };
+      file.click();
+    };
     $("#appearance").value = mode;
     $("#appearance").onchange = async (e) => {
       try {
