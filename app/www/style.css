@@ -522,3 +522,148 @@ dialog form > .secondary {
     display: none;
   }
 }
+.document-dialog {
+  width: min(650px, 96vw);
+  padding: 12px;
+  background: #eeebf1;
+}
+.document-dialog > button {
+  margin: 8px 3px 0;
+}
+.paper-doc {
+  box-sizing: border-box;
+  background: #fff;
+  color: #2e2634;
+  padding: clamp(16px, 4vw, 36px);
+  border-top: 5px solid #553870;
+  border-bottom: 1px solid #d5ced8;
+  line-height: 1.75;
+}
+.doc-head,
+.doc-title,
+.doc-signatures {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.doc-head {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #bba8c7;
+}
+.doc-head img,
+.head-preview {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+.doc-head strong {
+  font-size: 1.24rem;
+}
+.paper-doc small,
+.paper-doc strong {
+  display: block;
+}
+.paper-doc small,
+.doc-title time,
+.doc-scope {
+  font-size: 0.85rem;
+  color: #615567;
+}
+.doc-title {
+  justify-content: space-between;
+  margin: 16px 0;
+}
+.doc-title h2 {
+  color: #49305d;
+  margin: 0;
+}
+.doc-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.doc-amount {
+  padding: 10px 16px;
+  margin: 15px 0;
+  background: #f2edf5;
+  border-inline-start: 4px solid #73548d;
+}
+.doc-amount strong {
+  font-size: 1.55rem;
+  color: #44275b;
+}
+.doc-id-label {
+  margin-top: 12px;
+}
+.doc-id {
+  display: block;
+  direction: ltr;
+  text-align: right;
+  font-size: 0.8rem;
+}
+.doc-signatures {
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 34px;
+  margin-bottom: 16px;
+}
+.doc-signatures span {
+  border-top: 1px solid #b6aabb;
+  text-align: center;
+  padding: 5px;
+  flex: 1;
+  font-size: 0.83rem;
+}
+.doc-credit {
+  border-top: 1px solid #cbbfd2;
+  padding-top: 9px;
+  color: #604775;
+  font-size: 0.77rem;
+}
+.paper-doc table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.88rem;
+}
+.paper-doc th,
+.paper-doc td {
+  text-align: start;
+  padding: 7px 4px;
+  border-bottom: 1px solid #ded7e2;
+}
+.paper-doc th {
+  background: #eee9f2;
+  color: #49305d;
+}
+.paper-doc td:last-child {
+  font-variant-numeric: tabular-nums;
+}
+.paper-doc thead {
+  display: table-header-group;
+}
+.paper-doc tr,
+.doc-signatures,
+.doc-credit {
+  break-inside: avoid;
+}
+@media print {
+  body:has(> .print-copy) > :not(.print-copy) {
+    display: none !important;
+  }
+  body > .print-copy,
+  body > .print-copy * {
+    visibility: visible !important;
+  }
+  body > .print-copy {
+    display: block;
+    width: 100%;
+    background: white;
+    print-color-adjust: exact;
+  }
+  body:has(> .print-copy) {
+    margin: 0;
+    padding: 0;
+    background: white;
+    overflow: visible !important;
+  }
+}

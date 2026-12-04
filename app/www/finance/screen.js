@@ -1,3 +1,4 @@
+import { readHead, editHead } from "./letterhead.js";
 import { seal, unseal } from "./recovery.js";
 import { createEvent, kinds, net, resolveRate, toman } from "./ledger.js";
 import {
@@ -5,6 +6,7 @@ import {
   action,
   faDate,
   receipt,
+  report,
   exportWorkbook,
   download,
 } from "./output.js";
@@ -27,6 +29,8 @@ export async function showFinance(view, repo, book) {
     repo.directory(book.id),
     repo.directory("person"),
   ]);
+  const headKey = "letterhead:" + book.id;
+  let head = readHead(await repo.setting(headKey));
   let events = await repo.journal(book.id);
   const name = (r) =>
     r?.name || people.find((p) => p.id === r?.personId)?.name || "";
@@ -192,6 +196,7 @@ export async function showFinance(view, repo, book) {
   async function submit(values, dialog) {
     try {
       const event = createEvent({ book, rows, people, events, values });
+      event.letterhead = { ...head };
       if (
         events.some(
           (e) =>
@@ -449,6 +454,15 @@ export async function showFinance(view, repo, book) {
     (["work", "payment"].includes(kind) ? controls : tools).append(
       action(kinds[kind], () => entry(kind)),
     );
+  controls.append(
+    action("تنظیم سربرگ", () =>
+      editHead(head, async (next) => {
+        await repo.set(headKey, JSON.stringify(next));
+        head = next;
+        info.textContent = "سربرگ دفتر ذخیره شد.";
+      }),
+    ),
+  );
   const reportRows = () => [
     [
       "تاریخ",
@@ -472,39 +486,46 @@ export async function showFinance(view, repo, book) {
   tools.append(
     action("خروجی اکسل", async () => {
       try {
-        await exportWorkbook({
-          گزارش: reportRows(),
-          کارگران: [
-            ["نام", "شماره همراه", "کد"],
-            ...parties
-              .filter((r) => r.type === "worker")
-              .map((r) => [
-                name(r),
-                people.find((p) => p.id === r.personId)?.phone || "",
-                r.code || "",
-              ]),
-          ],
-          پروژه‌ها: [["نام پروژه"], ...projects.map((r) => [name(r)])],
-        });
+        await exportWorkbook(
+          {
+            گزارش: reportRows(),
+            کارگران: [
+              ["نام", "شماره همراه", "کد"],
+              ...parties
+                .filter((r) => r.type === "worker")
+                .map((r) => [
+                  name(r),
+                  people.find((p) => p.id === r.personId)?.phone || "",
+                  r.code || "",
+                ]),
+            ],
+            پروژه‌ها: [["نام پروژه"], ...projects.map((r) => [name(r)])],
+          },
+          head,
+          book.name,
+        );
       } catch {
         info.textContent = "ساخت فایل اکسل انجام نشد.";
       }
     }),
-    action("چاپ گزارش", () => {
-      const d = node("dialog"),
-        a = node("article", null, "print-document");
-      a.append(node("h2", "گزارش " + book.name));
-      for (const row of reportRows())
-        a.append(node("p", row.slice(0, 5).join(" · ")));
-      d.append(
-        a,
-        action("چاپ / ذخیره PDF", () => window.print()),
-        action("بستن", () => d.close()),
-      );
-      host.append(d);
-      d.onclose = () => d.remove();
-      d.showModal();
-    }),
+    action("چاپ گزارش", () =>
+      report(
+        host,
+        head,
+        book.name,
+        visible,
+        [
+          partyFilter.selectedOptions[0].text,
+          projectFilter.selectedOptions[0].text,
+          kindFilter.selectedOptions[0].text,
+          from.value ? "از " + faDate(from.value) : "",
+          to.value ? "تا " + faDate(to.value) : "",
+        ]
+          .filter(Boolean)
+          .join(" · "),
+        today(),
+      ),
+    ),
     action("ورود کارگران از اکسل", () => importPeople()),
     action("پشتیبان رمزدار دفتر", async () => {
       const password = window.prompt("رمز فایل پشتیبان (دست‌کم ۱۰ نویسه)");
@@ -620,6 +641,7 @@ export async function showFinance(view, repo, book) {
             )
           )
             return;
+          for (const event of batch) event.letterhead = { ...head };
           await repo.postBatch(batch);
           events = await repo.journal(book.id);
           d.close();
