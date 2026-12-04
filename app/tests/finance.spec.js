@@ -37,6 +37,16 @@ test("post wages and payment, inspect receipt and download actual workbook", asy
   await expect(d.locator("img")).toBeVisible();
   await d.getByRole("button", { name: "ذخیره سربرگ" }).click();
   await expect(d).toHaveCount(0);
+  await page.getByRole("link", { name: "تنظیمات" }).click();
+  for (const name of ["امضا", "مهر"]) {
+    await page.getByLabel("تصویر " + name).setInputFiles({
+      name: "mark.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(png, "base64"),
+    });
+    await expect(page.getByAltText("نمونه " + name)).toBeVisible();
+  }
+  await page.getByRole("link", { name: "حساب و گزارش" }).click();
   page.on("dialog", (msg) => msg.accept());
   await page.getByRole("button", { name: "کارکرد", exact: true }).click();
   await d.getByLabel("نرخ روزانه (تومان)").fill("۵۰۰۰۰۰");
@@ -52,6 +62,17 @@ test("post wages and payment, inspect receipt and download actual workbook", asy
   await expect(d.locator(".paper-doc")).toContainText("۳۰۰٬۰۰۰");
   await expect(d.locator(".doc-head")).toContainText("تعاونی باغداران نمونه");
   await expect(d.locator(".doc-head img")).toBeVisible();
+  await expect(d.getByAltText("مهر مسئول")).toBeVisible();
+  await d.getByLabel("نمایش مهر").uncheck();
+  await expect(d.getByAltText("مهر مسئول")).toBeHidden();
+  for (const size of ["A5", "roll58", "roll80"]) {
+    await d.getByLabel("اندازه چاپ").selectOption(size);
+    await page.pdf({
+      path: info.outputPath(size + ".pdf"),
+      preferCSSPageSize: true,
+    });
+  }
+  await d.getByLabel("اندازه چاپ").selectOption("A4");
   const pdf = await page.pdf({
     path: info.outputPath("receipt.pdf"),
     format: "A4",

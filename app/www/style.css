@@ -667,3 +667,72 @@ dialog form > .secondary {
     overflow: visible !important;
   }
 }
+.print-options {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 6px;
+  color: #33293b;
+}
+.print-options input[type="checkbox"] {
+  min-height: 0;
+  width: auto;
+}
+.print-options label {
+  margin: 2px;
+}
+.issuer-marks {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+.issuer-marks img {
+  max-width: 22%;
+  height: 14mm;
+  object-fit: contain;
+}
+.paper-doc[data-paper="A5"] {
+  max-width: 148mm;
+  margin: auto;
+}
+.paper-doc[data-paper^="roll"] {
+  box-sizing: border-box;
+  margin: auto;
+  color: black;
+  padding: 2mm;
+  font-size: 10pt;
+  border-top: 2px solid black;
+}
+.paper-doc[data-paper="roll58"] {
+  width: 54mm;
+}
+.paper-doc[data-paper="roll80"] {
+  width: 74mm;
+}
+.paper-doc[data-paper^="roll"] .doc-title {
+  display: block;
+}
+.paper-doc[data-paper^="roll"] .doc-title h2 {
+  font-size: 14pt;
+}
+.paper-doc[data-paper^="roll"] .doc-amount strong {
+  font-size: 13pt;
+}
+.paper-doc[data-paper^="roll"] .doc-head img {
+  width: 9mm;
+  height: 9mm;
+}
+.paper-doc[data-paper^="roll"] .doc-signatures {
+  gap: 4px;
+  padding-top: 12px;
+}
+.paper-doc[data-paper^="roll"] table {
+  font-size: 8pt;
+  table-layout: fixed;
+}
+.paper-doc[data-paper^="roll"] td,
+.paper-doc[data-paper^="roll"] th {
+  padding: 2px;
+}

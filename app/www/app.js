@@ -1,3 +1,4 @@
+import { settingsPanel } from "./finance/print-options.js";
 import { unseal } from "./finance/recovery.js";
 import { showFinance } from "./finance/screen.js";
 import { showDirectory } from "./features/directory.js";
@@ -203,6 +204,7 @@ async function render() {
       };
       file.click();
     };
+    view.append(settingsPanel(repo, active));
     $("#appearance").value = mode;
     $("#appearance").onchange = async (e) => {
       try {

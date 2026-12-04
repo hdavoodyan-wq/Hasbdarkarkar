@@ -18,7 +18,7 @@ export function readHead(raw) {
     return { title: "", logo: "" };
   }
 }
-async function localLogo(file) {
+export async function localLogo(file) {
   if (
     !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
     file.size > 3000000

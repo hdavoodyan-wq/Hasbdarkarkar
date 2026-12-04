@@ -1,3 +1,4 @@
+import { printControls } from "./print-options.js";
 import { credit, validLogo } from "./letterhead.js";
 import { kinds, toman } from "./ledger.js";
 export const faDate = (s) =>
@@ -150,7 +151,7 @@ function finish(article, signatures) {
   for (const title of signatures) sig.append(node("span", title));
   article.append(sig, node("footer", credit, "doc-credit"));
 }
-export function report(host, head, book, events, scope, date) {
+export function report(host, head, book, events, scope, date, issuerMarks) {
   const d = node("dialog", null, "document-dialog"),
     article = documentShell("گزارش گردش حساب", head, book, faDate(date));
   article.append(node("p", scope, "doc-scope"));
@@ -174,6 +175,7 @@ export function report(host, head, book, events, scope, date) {
   if (!events.length)
     article.append(node("p", "سندی برای این انتخاب ثبت نشده است."));
   finish(article, ["تنظیم‌کننده", "تأیید مسئول"]);
+  printControls(d, article, issuerMarks);
   d.append(
     article,
     action("چاپ / ذخیره PDF", () => window.print()),
@@ -221,6 +223,7 @@ export function receipt(e, host) {
     node("bdi", e.id, "doc-id"),
   );
   finish(article, ["امضای دریافت‌کننده", "امضای مسئول"]);
+  printControls(d, article, e.letterhead);
   d.append(
     article,
     action("چاپ / ذخیره PDF", () => window.print()),

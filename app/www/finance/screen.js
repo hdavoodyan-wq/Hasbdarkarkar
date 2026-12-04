@@ -1,3 +1,4 @@
+import { marks } from "./print-options.js";
 import { readHead, editHead } from "./letterhead.js";
 import { seal, unseal } from "./recovery.js";
 import { createEvent, kinds, net, resolveRate, toman } from "./ledger.js";
@@ -31,6 +32,7 @@ export async function showFinance(view, repo, book) {
   ]);
   const headKey = "letterhead:" + book.id;
   let head = readHead(await repo.setting(headKey));
+  const issuerMarks = await marks(repo, book.id);
   let events = await repo.journal(book.id);
   const name = (r) =>
     r?.name || people.find((p) => p.id === r?.personId)?.name || "";
@@ -196,7 +198,7 @@ export async function showFinance(view, repo, book) {
   async function submit(values, dialog) {
     try {
       const event = createEvent({ book, rows, people, events, values });
-      event.letterhead = { ...head };
+      event.letterhead = { ...head, ...issuerMarks };
       if (
         events.some(
           (e) =>
@@ -524,6 +526,7 @@ export async function showFinance(view, repo, book) {
           .filter(Boolean)
           .join(" · "),
         today(),
+        issuerMarks,
       ),
     ),
     action("ورود کارگران از اکسل", () => importPeople()),
@@ -641,7 +644,8 @@ export async function showFinance(view, repo, book) {
             )
           )
             return;
-          for (const event of batch) event.letterhead = { ...head };
+          for (const event of batch)
+            event.letterhead = { ...head, ...issuerMarks };
           await repo.postBatch(batch);
           events = await repo.journal(book.id);
           d.close();
