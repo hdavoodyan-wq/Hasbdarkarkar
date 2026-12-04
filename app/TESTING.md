@@ -15,3 +15,7 @@ For Phase 1 run the same repository contract suite against IndexedDB and a nativ
 Use PRD §64 for the full regression list. Exercise date-only Nowruz boundaries, leap Esfand and Tehran midnight. Validate money as integer strings past JS safe integer range; include half-rial, negatives via reversals, mixed rate precedence and exact transport/group examples from FINANCE. Scale trials need fixture sizes, hardware, runtime, p50/p95 and memory. Record actual results separately for browser, emulator, budget phone, authenticated backend and marketplace/provider sandbox. Final acceptance follows §70.
 
 Phase 0 verification also checked all 72 original specification headings in sequence, generated factory version/profile, Persian Capacitor app name, web entry path and the 11,200,000 toman acceptance vector. The format check passed.
+
+## Phase 1 browser preview
+
+2026-12-04: Vite build, lint, formatting and one IndexedDB contract test passed. Five Playwright cases passed on the production web build: create/switch/reopen notebooks and persist theme, offline reload and creation after service-worker installation, and 360/768/1280 layouts. The initial workflow check used a hidden dialog heading as a click target; the final check selects the visible button by accessible role. The 360px screenshot was visually reviewed. HTTP port 3000 served the product entry document. Capacitor sync detected SQLite 8.1.1. Native execution and APK/AAB builds were not performed.

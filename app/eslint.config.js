@@ -1,7 +1,7 @@
 import js from "@eslint/js";
 import globals from "globals";
 export default [
-  { ignores: ["android/**", "test-results/**", "node_modules/**"] },
+  { ignores: ["dist/**", "android/**", "test-results/**", "node_modules/**"] },
   js.configs.recommended,
   {
     files: ["www/**/*.js", "tests/**/*.js"],

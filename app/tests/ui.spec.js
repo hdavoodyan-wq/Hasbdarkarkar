@@ -1,24 +1,42 @@
-import { expect, test } from "@playwright/test";
-test("Persian mobile layout and offline local persistence", async ({
+import { test, expect } from "@playwright/test";
+test("create, switch and persist books and theme", async ({ page }) => {
+  await page.goto("/");
+  await page.getByText("ساخت اولین دفتر").click();
+  await page.getByLabel("نام دفتر").fill("باغ حسین");
+  await page.getByRole("button", { name: "ساخت دفتر", exact: true }).click();
+  await expect(page.locator(".hero h2")).toHaveText("باغ حسین");
+  await page.getByRole("link", { name: "دفترها", exact: true }).click();
+  await page.getByRole("button", { name: "دفتر جدید" }).click();
+  await page.getByLabel("نام دفتر").fill("دفتر دوم");
+  await page.getByRole("button", { name: "ساخت دفتر", exact: true }).click();
+  await page.getByRole("button", { name: /باغ حسین/ }).click();
+  await expect(page.locator(".hero h2")).toHaveText("باغ حسین");
+  await page.reload();
+  await expect(page.locator(".hero h2")).toHaveText("باغ حسین");
+  await page.getByRole("link", { name: "تنظیمات" }).click();
+  await page.getByLabel("حالت نمایش").selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+test("installed preview can reopen offline and create a notebook", async ({
   page,
   context,
 }) => {
   await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("lang", "fa");
-  expect(
-    await page.locator("html").evaluate((el) => getComputedStyle(el).direction),
-  ).toBe("rtl");
-  const note = "یادداشت ABC-123 " + "آ".repeat(150);
-  await page.getByLabel("متن یادداشت").fill(note);
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller)
+      await new Promise((r) =>
+        navigator.serviceWorker.addEventListener("controllerchange", r, {
+          once: true,
+        }),
+      );
+  });
   await context.setOffline(true);
-  await page.getByRole("button").click();
-  await expect(page.getByRole("status")).toHaveText("ذخیره شد");
-  await context.setOffline(false);
   await page.reload();
-  await expect(page.locator("#saved")).toHaveText(note);
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth,
-    ),
-  ).toBe(true);
+  await page.getByText("ساخت اولین دفتر").click();
+  await page.getByLabel("نام دفتر").fill("کارگاه آفلاین");
+  await page.getByRole("button", { name: "ساخت دفتر", exact: true }).click();
+  await expect(page.locator(".hero h2")).toHaveText("کارگاه آفلاین");
 });

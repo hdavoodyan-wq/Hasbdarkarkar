@@ -7,14 +7,20 @@
     "lint": "eslint .",
     "format:check": "prettier --check .",
     "test:unit": "vitest run",
-    "test:e2e": "playwright test",
-    "android:sync": "cap sync android"
+    "test:e2e": "npm run build && playwright test",
+    "android:sync": "cap sync android",
+    "dev": "vite",
+    "build": "vite build && node scripts/offline.mjs",
+    "preview": "vite preview"
   },
   "type": "module",
   "private": true,
   "dependencies": {
+    "@capacitor-community/sqlite": "8.1.1",
     "@capacitor/android": "8.6.3",
-    "@capacitor/core": "8.6.3"
+    "@capacitor/core": "8.6.3",
+    "@fontsource-variable/vazirmatn": "5.3.0",
+    "lucide": "1.87.0"
   },
   "devDependencies": {
     "@capacitor/cli": "8.6.3",
@@ -24,6 +30,7 @@
     "fake-indexeddb": "6.2.8",
     "globals": "17.15.0",
     "prettier": "3.10.2",
+    "vite": "8.4.1",
     "vitest": "5.1.2"
   },
   "engines": {
