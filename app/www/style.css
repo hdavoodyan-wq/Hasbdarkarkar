@@ -425,3 +425,41 @@ select {
     gap: 8px;
   }
 }
+.record-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.record-tabs button,
+.secondary {
+  padding: 9px 14px;
+  min-height: 44px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+}
+.record-tabs [aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--tile);
+  border-color: var(--accent);
+}
+dialog form > .secondary {
+  margin-top: 12px;
+}
+.tabs {
+  gap: 4%;
+}
+@media (max-width: 550px) {
+  .tabs {
+    gap: 0;
+  }
+  .tabs a {
+    font-size: 12px;
+  }
+}
+.record-summary {
+  display: block;
+  margin-top: 16px;
+  font-weight: 650;
+}

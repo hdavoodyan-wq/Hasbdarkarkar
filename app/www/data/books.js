@@ -1,11 +1,5 @@
-export function normalizeName(value) {
-  return value
-    .normalize("NFKC")
-    .replaceAll("ي", "ی")
-    .replaceAll("ك", "ک")
-    .trim()
-    .replace(/\s+/gu, " ");
-}
+import { installDirectory, browserDirectory } from "./directory.js";
+import { normalizeName } from "./normalize.js";
 export function newBook(name, description = "", activity = "عمومی") {
   const title = normalizeName(name);
   if (!title || title.length > 80 || description.length > 300)
@@ -25,11 +19,14 @@ export async function browserRepository(
   name = "hesabyar-preview-v1",
 ) {
   const db = await new Promise((ok, fail) => {
-    const req = indexedDB.open(name, 1);
-    req.onupgradeneeded = () => {
-      const books = req.result.createObjectStore("books", { keyPath: "id" });
-      books.createIndex("name", "name", { unique: true });
-      req.result.createObjectStore("settings");
+    const req = indexedDB.open(name, 2);
+    req.onupgradeneeded = (event) => {
+      installDirectory(req.result);
+      if (event.oldVersion === 0) {
+        const books = req.result.createObjectStore("books", { keyPath: "id" });
+        books.createIndex("name", "name", { unique: true });
+        req.result.createObjectStore("settings");
+      }
     };
     req.onsuccess = () => ok(req.result);
     req.onerror = () => fail(req.error);
@@ -44,6 +41,7 @@ export async function browserRepository(
     });
   }
   return {
+    ...browserDirectory(db),
     list: () =>
       transaction(["books"], "readonly", (tx) => {
         const r = tx.objectStore("books").getAll();

@@ -1,3 +1,4 @@
+import { directoryMigration, nativeDirectory } from "./directory.js";
 import { CapacitorSQLite, SQLiteConnection } from "@capacitor-community/sqlite";
 export async function nativeRepository() {
   const sqlite = new SQLiteConnection(CapacitorSQLite);
@@ -10,17 +11,19 @@ export async function nativeRepository() {
         "CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY NOT NULL,value TEXT NOT NULL)",
       ],
     },
+    directoryMigration,
   ]);
   const db = await sqlite.createConnection(
     database,
     false,
     "no-encryption",
-    1,
+    2,
     false,
   );
   await db.open();
   const pref = "INSERT OR REPLACE INTO settings (key,value) VALUES (?,?)";
   return {
+    ...nativeDirectory(db),
     list: async () =>
       (await db.query("SELECT id,name,description,activity,created FROM books"))
         .values,

@@ -1,3 +1,4 @@
+import { showDirectory } from "./features/directory.js";
 import "@fontsource-variable/vazirmatn";
 import "./style.css";
 import { Capacitor } from "@capacitor/core";
@@ -53,7 +54,7 @@ function notice(msg) {
   $("#notice").textContent = msg;
 }
 const route = () =>
-  ["books", "settings"].includes(location.hash.slice(1))
+  ["books", "settings", "directory"].includes(location.hash.slice(1))
     ? location.hash.slice(1)
     : "home";
 let repo,
@@ -110,6 +111,7 @@ async function render() {
     home: "میز کار",
     books: "دفترهای من",
     settings: "تنظیمات",
+    directory: "افراد و پروژه‌ها",
   }[r];
   document.querySelectorAll("nav a").forEach((a) => {
     if (a.hash === "#" + r) a.setAttribute("aria-current", "page");
@@ -136,6 +138,22 @@ async function render() {
     $("#hero-action").onclick = active
       ? () => (location.hash = "books")
       : openForm;
+    if (active) {
+      const summary = document.createElement("a");
+      summary.className = "panel record-summary";
+      summary.href = "#directory";
+      const current = await repo.directory(active.id);
+      if (route() !== "home") return;
+      summary.textContent =
+        "کارگران فعال این دفتر · " +
+        new Intl.NumberFormat("fa").format(
+          current.filter((row) => row.type === "worker" && !row.archived)
+            .length,
+        );
+      view.querySelector(".hero")?.after(summary);
+    }
+  } else if (r === "directory") {
+    await showDirectory(view, repo, active);
   } else if (r === "books") {
     view.innerHTML =
       '<div class="line"><p>دفتر موردنظر را برای ادامه انتخاب کن.</p><button class="primary" id="add">' +

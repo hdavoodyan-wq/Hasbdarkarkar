@@ -19,3 +19,7 @@ Phase 0 verification also checked all 72 original specification headings in sequ
 ## Phase 1 browser preview
 
 2026-12-04: Vite build, lint, formatting and one IndexedDB contract test passed. Five Playwright cases passed on the production web build: create/switch/reopen notebooks and persist theme, offline reload and creation after service-worker installation, and 360/768/1280 layouts. The initial workflow check used a hidden dialog heading as a click target; the final check selects the visible button by accessible role. The 360px screenshot was visually reviewed. HTTP port 3000 served the product entry document. Capacitor sync detected SQLite 8.1.1. Native execution and APK/AAB builds were not performed.
+
+## Phase 2
+
+Three Vitest cases and seven Playwright cases passed. Tests covered migration from browser schema 1, person reuse, notebook boundaries, stale revisions, historical assignments, archive/restore across reload and searching 1,000 generated workers with Persian digits. The directory renders 40 records initially. Scoped queries currently read the active notebook's directory and local person registry into memory; performance on budget Android hardware remains unmeasured. Native Capacitor sync passed; no device run or Android package build.
