@@ -207,3 +207,26 @@ assert.equal(he(feeJournal,'g'),50000000n);
 assert.equal(kbGroupFee({...feeWork,groupFeeExcludeLeader:'yes'}),2700000n);
 assert.throws(()=>kbLinkedDocs(book,feeParties,[],[],{...feeWork,groupFeeExcludeLeader:'wrong'}),/حضور سرگروه/);
 console.log('PASS: 26 daily foreman fee, allocation, historic flag, export and reversal assertions');
+
+// Historical fixed fees stay exactly as recorded; new work cannot recreate them silently.
+vm.runInContext('globalThis.groupFinanceQA={kbGroupFinancialRows,kbGroupDetailLines}',ctx);
+const {kbGroupFinancialRows,kbGroupDetailLines}=ctx.groupFinanceQA;
+const legacyValues={...day1[0].values,groupFee:'30000'};
+delete legacyValues.groupFeePerPerson; delete legacyValues.groupFeeCount;
+const legacyDoc={...day1[0],id:'legacy-group',values:legacyValues};
+const legacyRows=kbGroupFeeReportRows([legacyDoc],new Map([[legacyDoc.id,legacyDoc]]));
+assert.equal(legacyRows[0].amount,300000n);
+assert.equal(legacyRows[0].rate,null);
+assert.equal(legacyRows[0].count,null);
+assert.match(kbGroupDetailLines(legacyDoc).join(' '),/نرخ هر نفر نامشخص/);
+assert.throws(()=>kbLinkedDocs(book,feeParties,[],[],{...feeWork,groupFeePerPerson:undefined,groupFee:'30000'}),/به‌ازای هر نفر/);
+const paidGroup={id:'paid-group',party:'g',kind:'payment',amount:'400000000',values:{}};
+const twentyFour={...day1[0],id:'24-workers',amount:'325000000',values:{...day1[0].values,kbCount_men:'13',kbCount_women:'10',kbCount_youngWomen:'1',groupFee:'720000',groupFeeCount:'24'}};
+const reportEvents=[twentyFour,paidGroup],reportIndex=new Map(reportEvents.map(d=>[d.id,d]));
+const summaryGroup=kbGroupFinancialRows(reportEvents,reportIndex)[0];
+assert.equal(summaryGroup.fee,7200000n);
+assert.equal(summaryGroup.total,325000000n);
+assert.equal(summaryGroup.net,317800000n);
+assert.equal(summaryGroup.paid,400000000n);
+assert.equal(summaryGroup.paid-summaryGroup.total,75000000n);
+console.log('PASS: 10 legacy preservation and compact group financial summary assertions');
