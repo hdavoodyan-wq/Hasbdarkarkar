@@ -159,3 +159,51 @@ assert.equal(kbPlacePlural('ساختمان'),'پروژه‌های ساختمان
 assert.equal(kbPlacePlural('کشاورزی'),'باغ‌ها و قطعه‌ها');
 assert.equal(kbReportDigits('25 / 30'),'۲۵ / ۳۰');
 console.log('PASS: 15 document labels, localized currency and count round-trip assertions');
+
+// Headcount is the number brought to work, not the leader unless explicitly included.
+// Test real work postings, historical compatibility, report rows, reversal and export.
+vm.runInContext([
+  range('const kbGroupKeys=','function kbWorkDurationText'),
+  range('function kbGroupFeeReportRows','function kbAppendGroupFeeReport'),
+  range('function kbPayrollGuard','function kbPayrollLock'),
+  'globalThis.feeQA={kbGroupFeeCount,kbGroupBreakdown,kbGroupPeriodSummary,kbGroupFeeReportRows,kbGroupExcelRows}'
+].join('\n'),ctx);
+const {kbGroupFeeCount,kbGroupBreakdown,kbGroupPeriodSummary,kbGroupFeeReportRows,kbGroupExcelRows}=ctx.feeQA;
+const feeGroup={id:'g',type:'group',scope:'book',name:'QA group',leaderFullName:'QA leader',leaderGender:'مرد',leaderAgeBand:'adult'};
+const feeParties=[...rows,feeGroup];
+const feeWork={kind:'work',party:'g',project:'',date:'2026-12-17',mode:'daily',attendance:'full',kbCount_men:'6',kbCount_women:'4',kbRate_men:'500000',kbRate_women:'500000',groupFeePerPerson:'30000',groupFeeMode:'internal',groupFeeExcludeLeader:'no',costOwner:'self'};
+assert.equal(kbGroupFeeCount(feeWork),10n);
+assert.equal(kbGroupFee(feeWork),3000000n);
+assert.equal(kbGroupFee({...feeWork,kbCount_men:'7',groupFeeExcludeLeader:'yes'}),3000000n);
+assert.equal(kbGroupFee({...feeWork,attendance:'absent'}),0n);
+const day1=kbLinkedDocs(book,feeParties,[],[],feeWork);
+assert.equal(day1[0].values.groupFeeExcludeLeader,'no');
+assert.equal(day1[0].values.groupFeeCount,'10');
+assert.equal(day1[0].values.groupFee,'300000');
+assert.equal(day1[0].amount,'50000000');
+assert.equal(he(day1,'g'),50000000n);
+const day2=kbLinkedDocs(book,feeParties,[],day1,{...feeWork,date:'2026-12-18',kbCount_men:'3',kbCount_women:'4'});
+assert.equal(day2[0].values.groupFee,'210000');
+assert.equal(day2[0].amount,'35000000');
+const days=[...day1,...day2], feeIndex=new Map(days.map(d=>[d.id,d]));
+assert.equal(kbGroupPeriodSummary(days,feeIndex)[0].internalFee,5100000n);
+assert.equal(kbGroupFeeReportRows(days,feeIndex)[0].count,10n);
+assert.equal(kbGroupFeeReportRows(days,feeIndex)[1].amount,2100000n);
+assert.equal(kbGroupBreakdown(day1[0]).fee,3000000n);
+const feeExcel=kbGroupExcelRows(days,feeIndex).filter(r=>r[8]==='حق سرکارگری');
+assert.equal(feeExcel[0][9],'10');
+assert.equal(feeExcel[0][10],'30000');
+assert.equal(feeExcel[0][11],'300000');
+const feeEmployer=kbLinkedDocs(book,feeParties,[],[],{...feeWork,groupFeeMode:'employer',costOwner:'employer',costEmployer:'em'});
+assert.equal(feeEmployer[0].amount,'53000000');
+assert.equal(feeEmployer[1].amount,'53000000');
+const feeReverse=kbLinkedDocs(book,feeParties,[],days,{kind:'reverse',original:day2[0].id,reason:'QA',date:'2026-12-19',party:'g',project:''});
+const feeJournal=[...days,...feeReverse];
+const feeAllIndex=new Map(feeJournal.map(d=>[d.id,d]));
+assert.equal(kbGroupPeriodSummary(feeJournal,feeAllIndex)[0].internalFee,3000000n);
+assert.equal(kbGroupFeeReportRows(feeJournal,feeAllIndex).at(-1).amount,-2100000n);
+assert.equal(kbGroupFeeReportRows(feeJournal,feeAllIndex).at(-1).count,-7n);
+assert.equal(he(feeJournal,'g'),50000000n);
+assert.equal(kbGroupFee({...feeWork,groupFeeExcludeLeader:'yes'}),2700000n);
+assert.throws(()=>kbLinkedDocs(book,feeParties,[],[],{...feeWork,groupFeeExcludeLeader:'wrong'}),/حضور سرگروه/);
+console.log('PASS: 26 daily foreman fee, allocation, historic flag, export and reversal assertions');
