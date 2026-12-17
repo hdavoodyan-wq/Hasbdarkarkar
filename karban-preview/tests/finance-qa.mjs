@@ -129,3 +129,33 @@ assert.equal(kbClockValue(6,5,'am'),'06:05');
 assert.throws(()=>kbClockValue(13,0,'am'),/ساعت/);
 assert.equal(kbShiftMinutes('22:00','06:00','۳۰'),450);
 console.log('PASS: 35 backup preservation, linked-ID, identity collision, preference and clock assertions');
+
+// Regression: labels describe the saved work mode, never silently default a piece job to a full day.
+vm.runInContext([
+  range('function kbReportDigits','function ze('),
+  range('function kbPlacePlural','function kbReportDigits'),
+  range('function kbCurrencyLabel','function kbAmountWords'),
+  range('function kbMoneyRaw','function kbMoneyBind'),
+  range('function kbToDisplay','async function kbCurrency'),
+  range('function kbWorkDurationText','function kbHourStepper'),
+  'function Me(day){return day}',
+  'globalThis.uiQA={kbWorkDocumentLabel,kbMoneyFormat,kbToToman,kbToDisplay,kbPlacePlural,kbReportDigits}'
+].join('\n'),ctx);
+const {kbWorkDocumentLabel,kbMoneyFormat,kbToToman,kbToDisplay,kbPlacePlural,kbReportDigits}=ctx.uiQA;
+const work=values=>({kind:'work',values});
+assert.equal(kbWorkDocumentLabel(work({mode:'piece',quantity:'12.5',unit:'مترمربع',pieceRate:'40000'})),'کارمزدی: ۱۲٫۵ مترمربع × ۴۰٬۰۰۰ تومان');
+assert.match(kbWorkDocumentLabel(work({mode:'mixed',attendance:'half',quantity:'2',unit:'عدد',pieceRate:'40000'})),/^نیم‌روز · کارمزدی: ۲ عدد/);
+assert.equal(kbWorkDocumentLabel(work({mode:'hourly',durationMinutes:'150'})),'۲ ساعت و ۳۰ دقیقه');
+assert.equal(kbWorkDocumentLabel(work({mode:'monthly',quantity:'1'})),'۱ ماه');
+assert.equal(kbWorkDocumentLabel(work({mode:'payrollCorrection'})),'اصلاحیه حقوق');
+assert.equal(kbWorkDocumentLabel(work({mode:'daily',attendance:'absent'})),'غایب');
+assert.equal(kbWorkDocumentLabel({kind:'payment'}),'');
+assert.equal(kbMoneyFormat('1234567.5'),'۱٬۲۳۴٬۵۶۷.۵');
+assert.equal(kbToToman(kbMoneyFormat('1234567.5'),'toman'),'1234567.5');
+assert.equal(kbToToman(kbMoneyFormat(kbToDisplay('1234567.5','rial')),'rial'),'1234567.5');
+assert.equal(kbToToman('۱۲٬۳۴۵٬۶۷۵','rial'),'1234567.5');
+assert.equal(kbWorkFieldValues({kbCount_men:{dataset:{},value:'۱۲'}},'toman').kbCount_men,'12');
+assert.equal(kbPlacePlural('ساختمان'),'پروژه‌های ساختمانی');
+assert.equal(kbPlacePlural('کشاورزی'),'باغ‌ها و قطعه‌ها');
+assert.equal(kbReportDigits('25 / 30'),'۲۵ / ۳۰');
+console.log('PASS: 15 document labels, localized currency and count round-trip assertions');
