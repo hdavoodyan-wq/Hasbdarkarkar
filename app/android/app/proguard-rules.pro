@@ -19,3 +19,15 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Capacitor plugins use reflection; generated plugin registration relies on names.
+-keepattributes *Annotation*,Signature
+-keep @com.getcapacitor.annotation.CapacitorPlugin class * { *; }
+-keepclassmembers class * {
+    @com.getcapacitor.PluginMethod <methods>;
+    @com.getcapacitor.annotation.ActivityCallback <methods>;
+    @com.getcapacitor.annotation.PermissionCallback <methods>;
+}
+-keep class com.getcapacitor.community.database.sqlite.** { *; }
+-keep class net.zetetic.database.** { *; }
+-keep class net.sqlcipher.** { *; }

@@ -1,5 +1,22 @@
 {
   "appId": "ir.hesabyar.worker",
-  "appName": "حساب‌یار کارگر",
-  "webDir": "dist"
+  "appName": "کاربان",
+  "webDir": "dist-android",
+  "server": {
+    "hostname": "localhost",
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "webContentsDebuggingEnabled": false,
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "CapacitorSQLite": {
+      "androidIsEncryption": true,
+      "androidBiometric": {
+        "biometricAuth": false
+      }
+    }
+  }
 }

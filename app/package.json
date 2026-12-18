@@ -8,10 +8,11 @@
     "format:check": "prettier --check .",
     "test:unit": "vitest run",
     "test:e2e": "npm run build && playwright test",
-    "android:sync": "cap sync android",
+    "android:sync": "npm run build:android && cap sync android",
     "dev": "vite",
     "build": "vite build && node scripts/offline.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:android": "node scripts/build-android.mjs"
   },
   "type": "module",
   "private": true,
