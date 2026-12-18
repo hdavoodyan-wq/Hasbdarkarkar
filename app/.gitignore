@@ -9,3 +9,5 @@ local.properties
 dist/
 
 dist-android/
+
+android-output/

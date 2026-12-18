@@ -1,0 +1,104 @@
+name: Karban Android (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'QA APK (isolated) or signed offline release candidate'
+        type: choice
+        options:
+          - qa
+          - release
+        default: qa
+        required: true
+      checked_budget:
+        description: 'I checked Actions allowance and approved this one build'
+        type: boolean
+        default: false
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: karban-android
+  cancel-in-progress: false
+
+jobs:
+  qa:
+    if: inputs.checked_budget && inputs.build_type == 'qa'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare locked web and native dependencies
+        run: bash app/scripts/ci-android.sh prepare
+      - name: Build isolated QA APK
+        run: bash app/scripts/ci-android.sh qa
+      - name: Upload QA only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: karban-qa-${{ github.sha }}
+          path: app/android-output/qa/
+          if-no-files-found: error
+          retention-days: 3
+
+  release:
+    if: inputs.checked_budget && inputs.build_type == 'release' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    # Owner must configure required reviewers/allowed branches on this environment.
+    environment: karban-release
+    steps:
+      - name: Checkout approved revision
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Require approved public signing fingerprint
+        env:
+          KARBAN_SIGNING_CERT_SHA256: ${{ vars.KARBAN_SIGNING_CERT_SHA256 }}
+        run: bash app/scripts/ci-android.sh check-fingerprint
+      - name: Prepare locked web and native dependencies
+        run: bash app/scripts/ci-android.sh prepare
+      - name: Build unsigned release candidate
+        env:
+          KARBAN_SIGNING_CERT_SHA256: ${{ vars.KARBAN_SIGNING_CERT_SHA256 }}
+        run: bash app/scripts/ci-android.sh unsigned
+      - name: Sign and verify APK
+        env:
+          KARBAN_SIGNING_CERT_SHA256: ${{ vars.KARBAN_SIGNING_CERT_SHA256 }}
+          KARBAN_KEYSTORE_BASE64: ${{ secrets.KARBAN_KEYSTORE_BASE64 }}
+          KARBAN_STORE_PASSWORD: ${{ secrets.KARBAN_STORE_PASSWORD }}
+          KARBAN_KEY_ALIAS: ${{ secrets.KARBAN_KEY_ALIAS }}
+          KARBAN_KEY_PASSWORD: ${{ secrets.KARBAN_KEY_PASSWORD }}
+        run: bash app/scripts/ci-android.sh sign
+      - name: Upload signed candidate (never publish automatically)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: karban-release-candidate-${{ github.sha }}
+          path: app/android-output/release/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Keep private R8 diagnostic mapping separately
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: karban-private-mapping-${{ github.sha }}
+          path: app/android/app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: error
+          retention-days: 7

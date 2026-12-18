@@ -34,6 +34,9 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(KarbanPrintPlugin.class);
         registerPlugin(LocalNotificationsPlugin.class);
         registerPlugin(DeviceLockPlugin.class);
+        registerPlugin(IntegrityPlugin.class);
+        registerPlugin(AutoBackupPlugin.class);
+        registerPlugin(KarbanBillingPlugin.class);
         super.onCreate(state);
         WebView web=getBridge().getWebView();
         web.getSettings().setAllowFileAccess(false);
@@ -43,6 +46,15 @@ public class MainActivity extends BridgeActivity {
         WebView.setWebContentsDebuggingEnabled(false);
         updateWindowSecurity();
         if(lockDelay()!=-2) showCover();
+        // An unexpected signature is a warning, not a destructive action. Offline
+        // access and exports remain available; paid operations stay unavailable.
+        String integrity=IntegrityPlugin.status(this);
+        if(!BuildConfig.DEBUG && !"verified".equals(integrity)){
+            new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("اعتبار نسخه کاربان")
+                .setMessage("امضای این نسخه تأیید نشد. برای خرید یا به‌روزرسانی از نسخه رسمی استفاده کنید. داده‌ها و دریافت پشتیبان بدون محدودیت باقی می‌مانند.")
+                .setPositiveButton("ادامه آفلاین",null).show();
+        }
         getOnBackPressedDispatcher().addCallback(this,new OnBackPressedCallback(true){
             @Override public void handleOnBackPressed(){
                 if(locked||credentialPending){moveTaskToBack(true);return;}

@@ -1,5 +1,12 @@
 apply plugin: 'com.android.application'
 
+// Public certificate fingerprint (not a private key). Release artifacts must be
+// built against the same approved certificate; key material is not used by Gradle.
+def expectedCert = (System.getenv('KARBAN_SIGNING_CERT_SHA256') ?: '').replace(':','').trim().toLowerCase(java.util.Locale.ROOT)
+if (!expectedCert.isEmpty() && !(expectedCert ==~ /[0-9a-f]{64}/)) {
+    throw new GradleException('Invalid approved signing certificate fingerprint')
+}
+
 android {
     namespace = "ir.hesabyar.worker"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -16,11 +23,19 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    buildFeatures { buildConfig = true }
     buildTypes {
+        debug {
+            applicationIdSuffix ".qa"
+            versionNameSuffix "-qa"
+            buildConfigField "String", "EXPECTED_SIGNER_SHA256", '""'
+        }
         release {
             minifyEnabled true
             shrinkResources true
             debuggable false
+            buildConfigField "String", "EXPECTED_SIGNER_SHA256", '"' + expectedCert + '"'
+
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
@@ -38,6 +53,11 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
+    // Same native libraries used by @capacitor-community/sqlite 8.1.1.
+    // Direct declarations expose its read-only backup and encrypted key store APIs.
+    implementation "net.zetetic:sqlcipher-android:4.17.0@aar"
+    implementation "androidx.sqlite:sqlite:2.4.0"
+    implementation "androidx.security:security-crypto:1.1.0-alpha06"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"

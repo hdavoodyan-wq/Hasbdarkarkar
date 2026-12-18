@@ -12,7 +12,9 @@
     "dev": "vite",
     "build": "vite build && node scripts/offline.mjs",
     "preview": "vite preview",
-    "build:android": "node scripts/build-android.mjs"
+    "build:android": "node scripts/build-android.mjs",
+    "build:android:release": "node scripts/build-android.mjs --hardened",
+    "android:sync:release": "npm run build:android:release && cap sync android"
   },
   "type": "module",
   "private": true,
